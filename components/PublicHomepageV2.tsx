@@ -1,3 +1,4 @@
+import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import FirstReadsNewReleaseIcon from "./FirstReadsNewReleaseIcon";
 import Image from "next/image";
 import Link from "next/link";
@@ -392,6 +393,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <span className={styles.didieEdition}>
                 {language === "fr" ? "Par Kola King" : "By Kola King"}
               </span>
+              <LiteraryEvaluationPending language={language} storyId={queenAminaPublicStoryId()} />
               <p style={{marginTop:9,marginBottom:0}}>
                 <Link href={language === "fr" ? "/fr/first-reads/explore" : "/first-reads/explore"}
                   className={styles.textLink}>{language === "fr" ? "Explorer First Reads" : "Explore First Reads"}</Link>
