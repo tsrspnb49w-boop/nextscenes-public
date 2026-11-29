@@ -60,7 +60,7 @@ export default function SiteFooter() {
             {isFR ? "Explorer" : "Explore"}
           </div>
           <div className="ns-footer-links ns-footer-links-stack">
-            <a href={`${APP_URL}/storylines`} className="ns-footer-link">
+            <a href={`${APP_URL}/storylines?lang=${isFR ? "fr" : "en"}`} className="ns-footer-link">
               {isFR ? "Histoires" : "Storylines"}
             </a>
             <Link href={isFR ? "/fr/books" : "/books"} className="ns-footer-link">
@@ -75,7 +75,7 @@ export default function SiteFooter() {
             <Link href={foundingWritersHref} className="ns-footer-link">
               {isFR ? "Pilote auteurs fondateurs" : "Founding Writers Pilot"}
             </Link>
-            <a href={`${APP_URL}/storylines`} className="ns-footer-link">
+            <a href={`${APP_URL}/storylines?lang=${isFR ? "fr" : "en"}`} className="ns-footer-link">
               {isFR ? "Livres en création" : "Books in progress"}
             </a>
             <Link href={`${base}/faq`} className="ns-footer-link">
