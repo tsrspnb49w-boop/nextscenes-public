@@ -1,3 +1,4 @@
+import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import FirstReadsNewReleaseIcon from "./FirstReadsNewReleaseIcon";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,6 +66,7 @@ export default function FirstReadsBookCollection({ language }: { language: "en" 
               <span className={styles.status}>{text.status}</span>
               <h3>{QUEEN_AMINA_FIRST_READS.title}</h3>
               <p><strong>{QUEEN_AMINA_FIRST_READS.author}</strong></p>
+              <LiteraryEvaluationPending language={language} />
               <p>{text.synopsis}</p>
               <a href={readHref} className={styles.primaryLink}>{text.action}</a>
             </div>
