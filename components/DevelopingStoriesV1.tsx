@@ -1,4 +1,5 @@
 "use client";
+import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import {useEffect,useState} from "react";
 import styles from "./DevelopingStoriesV1.module.css";
 import { resolvePublicStoryHref, type PublicStoryOption } from "@/app/lib/publicStoryDestinations";
@@ -56,6 +57,7 @@ export default function DevelopingStoriesV1({language,appUrl}:{language:"en"|"fr
          : safeCover(found?.coverUrl || item.cover);
      const title=item.key==="windows" && language==="fr" ? "Les 52 Fenêtres" : item.title;
      const link=safeHref(item.key);
+     const ratingStoryId=link.match(/\/reader-view\?storyId=([a-f0-9]{24})$/i)?.[1] || "";
      return <article className={styles.card} key={item.key}>
        <div className={styles.coverFrame}>
          {cover ?
@@ -69,6 +71,7 @@ export default function DevelopingStoriesV1({language,appUrl}:{language:"en"|"fr
          <small className={styles.status}>{language==="fr"?"EN COURS DE CRÉATION":"IN DEVELOPMENT"}</small>
          <h3>{title}</h3>
          {found?.author && item.key!=="sin" ? <p className={styles.author}>{found.author}</p>:null}
+         {found?.public === true && ratingStoryId ? <LiteraryEvaluationPending language={language} storyId={ratingStoryId} /> : null}
          <a href={link} className={styles.link}>{language==="fr"?"Découvrir l’histoire":"Explore story"} →</a>
 
        </div>
