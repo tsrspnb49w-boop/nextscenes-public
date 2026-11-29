@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       { source: "/fr/books-in-progress", destination: "/fr#stories-in-motion", permanent: true },
       { source: "/benefit-sharing", destination: "/publication-benefit-sharing", permanent: true },
       { source: "/fr/benefit-sharing", destination: "/fr/publication-partage-benefices", permanent: true },
+      // This legal instruction currently has one approved English version.
+      { source: "/fr/data-deletion", destination: "/data-deletion", permanent: false },
     ];
   },
 
