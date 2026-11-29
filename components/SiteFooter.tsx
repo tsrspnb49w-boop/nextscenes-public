@@ -75,9 +75,9 @@ export default function SiteFooter() {
             <Link href={foundingWritersHref} className="ns-footer-link">
               {isFR ? "Pilote auteurs fondateurs" : "Founding Writers Pilot"}
             </Link>
-            <a href={`${APP_URL}/storylines?lang=${isFR ? "fr" : "en"}`} className="ns-footer-link">
+            <Link href={isFR ? "/fr#stories-in-motion" : "/#stories-in-motion"} className="ns-footer-link">
               {isFR ? "Livres en création" : "Books in progress"}
-            </a>
+            </Link>
             <Link href={`${base}/faq`} className="ns-footer-link">
               FAQ
             </Link>
