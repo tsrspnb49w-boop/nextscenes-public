@@ -1,4 +1,5 @@
 "use client";
+import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import {useEffect,useState} from "react";
 import styles from "./DevelopingStoriesV1.module.css";
 import { resolvePublicStoryHref, type PublicStoryOption } from "@/app/lib/publicStoryDestinations";
@@ -69,6 +70,7 @@ export default function DevelopingStoriesV1({language,appUrl}:{language:"en"|"fr
          <small className={styles.status}>{language==="fr"?"EN COURS DE CRÉATION":"IN DEVELOPMENT"}</small>
          <h3>{title}</h3>
          {found?.author && item.key!=="sin" ? <p className={styles.author}>{found.author}</p>:null}
+         {found?.public === true ? <LiteraryEvaluationPending language={language} /> : null}
          <a href={link} className={styles.link}>{language==="fr"?"Découvrir l’histoire":"Explore story"} →</a>
 
        </div>
