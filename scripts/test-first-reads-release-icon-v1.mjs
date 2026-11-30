@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {isRecentFirstReadsRelease,hasAcknowledgedRelease,acknowledgeRelease} from "../app/lib/firstReadsReleaseIndicatorV1.ts";
+import {isRecentFirstReadsRelease,hasAcknowledgedRelease,acknowledgeRelease,isFirstReadsReadingLink} from "../app/lib/firstReadsReleaseIndicatorV1.ts";
 const start=Date.parse("2026-11-25T08:49:02.000Z");
 const one={serialNumber:1,authorizedAt:new Date(start).toISOString()};
 test("display at authorization and remain eligible after 36 hours or a week",()=>{
@@ -45,4 +45,19 @@ test("staging points exclusively to the staging authorized edition; production r
     if(id===undefined)delete process.env.RENDER_SERVICE_ID;else process.env.RENDER_SERVICE_ID=id;
     if(name===undefined)delete process.env.RENDER_SERVICE_NAME;else process.env.RENDER_SERVICE_NAME=name;
   }
+});
+
+test("all links to the exact approved edition acknowledge; other destinations do not",()=>{
+  const id="6b015cd165e47e1c7a8b31f5";
+  const approved="https://staging.nextscenes.org/reader-view?storyId="+id+"&openBook=1";
+  assert.equal(isFirstReadsReadingLink(approved,approved,id),true);
+  assert.equal(isFirstReadsReadingLink(approved+"&lang=fr",approved,id),true);
+  for(const candidate of [
+    approved.replace("staging.nextscenes.org","app.nextscenes.org"),
+    approved.replace("staging.nextscenes.org","example.com"),
+    approved.replace("/reader-view","/my-projects"),
+    approved.replace(id,"6b031e6fa85e87384e4e27a5"),
+    approved.replace("&openBook=1",""),
+    "javascript:alert(1)"
+  ])assert.equal(isFirstReadsReadingLink(candidate,approved,id),false);
 });
