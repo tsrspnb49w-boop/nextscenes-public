@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useState} from "react";
 import styles from "./FirstReadsNewReleaseIcon.module.css";
-import {isRecentFirstReadsRelease as recent,hasAcknowledgedRelease,acknowledgeRelease,type FirstReadsRelease as Release} from "@/app/lib/firstReadsReleaseIndicatorV1";
+import {isRecentFirstReadsRelease as recent,hasAcknowledgedRelease,acknowledgeRelease,isFirstReadsReadingLink,type FirstReadsRelease as Release} from "@/app/lib/firstReadsReleaseIndicatorV1";
 const APP_ORIGINS=new Set(["https://app.nextscenes.org","https://staging.nextscenes.org","https://nextscenes-staging-frontend.onrender.com","https://nextscenes-frontend-web.onrender.com"]);
 export default function FirstReadsNewReleaseIcon({storyId,href,language}:{storyId:string;href:string;language:"en"|"fr"}) {
   const [release,setRelease]=useState<Release|null>(null);
@@ -46,7 +46,19 @@ export default function FirstReadsNewReleaseIcon({storyId,href,language}:{storyI
     frame.hidden=true;frame.title="First Reads local read state";frame.referrerPolicy="no-referrer";
     frame.setAttribute("sandbox","allow-scripts allow-same-origin");
     const requestId=String(Date.now())+":"+Math.random().toString(36).slice(2);
-    function check(){if(!recent({serialNumber:number!,authorizedAt:authorizedAt!},Date.now()))return;frame.contentWindow?.postMessage({type:"ns:firstReads:check:v1",requestId,storyId,serialNumber:number},origin);}
+    function check(){
+      if(!recent({serialNumber:number!,authorizedAt:authorizedAt!},Date.now()))return;
+      if(locallyRead()){setRead(true);setReady(true);return;}
+      frame.contentWindow?.postMessage({type:"ns:firstReads:check:v1",requestId,storyId,serialNumber:number},origin);
+    }
+    // The cover, the badge and Read the Book all lead to the same approved
+    // public edition. Persist before navigation, independent of iframe access.
+    function acknowledgeNavigation(e:MouseEvent){
+      if(e.defaultPrevented||(e.type==="auxclick"?e.button!==1:e.button!==0))return;
+      const link=e.target instanceof Element?e.target.closest("a[href]"):null;
+      if(!(link instanceof HTMLAnchorElement)||!isFirstReadsReadingLink(link.href,href,storyId))return;
+      try{acknowledgeRelease(storyId,number!,window.localStorage);}catch{}
+    }
     function receive(e:MessageEvent){
       if(!active||e.origin!==origin||e.source!==frame.contentWindow||e.data?.type!=="ns:firstReads:result:v1"||e.data?.requestId!==requestId||typeof e.data.read!=="boolean")return;
       if(e.data.read){try{acknowledgeRelease(storyId,number!,window.localStorage);}catch{}}
@@ -54,10 +66,13 @@ export default function FirstReadsNewReleaseIcon({storyId,href,language}:{storyI
     }
     function onVisible(){if(document.visibilityState==="visible")check();}
     window.addEventListener("message",receive);window.addEventListener("pageshow",check);window.addEventListener("focus",check);document.addEventListener("visibilitychange",onVisible);
-    frame.addEventListener("load",check);frame.src=origin+"/first-reads-release-state.html";document.body.appendChild(frame);
+    document.addEventListener("click",acknowledgeNavigation,true);
+    document.addEventListener("auxclick",acknowledgeNavigation,true);
+    window.addEventListener("storage",check);
+    frame.addEventListener("load",check);frame.src=origin+"/first-reads-release-state.html?v=2";document.body.appendChild(frame);
     const timer=window.setTimeout(()=>{if(active)setReady(true);},2500);
     const poll=window.setInterval(check,10000);
-    return()=>{active=false;clearTimeout(timer);clearInterval(poll);window.removeEventListener("message",receive);window.removeEventListener("pageshow",check);window.removeEventListener("focus",check);document.removeEventListener("visibilitychange",onVisible);frame.remove();};
+    return()=>{active=false;clearTimeout(timer);clearInterval(poll);window.removeEventListener("message",receive);window.removeEventListener("pageshow",check);window.removeEventListener("focus",check);document.removeEventListener("visibilitychange",onVisible);document.removeEventListener("click",acknowledgeNavigation,true);document.removeEventListener("auxclick",acknowledgeNavigation,true);window.removeEventListener("storage",check);frame.remove();};
   },[storyId,href,number,authorizedAt]);
   if(!ready||read||!recent(release,now))return null;
   const label=language==="fr"?"Nouvel épisode à lire":"New serial available";
