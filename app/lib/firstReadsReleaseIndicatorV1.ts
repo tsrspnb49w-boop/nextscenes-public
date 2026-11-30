@@ -19,3 +19,16 @@ export function acknowledgeRelease(id:string,n:number,storage:LocalStore){
     storage.setItem(k,JSON.stringify({serialNumber:n}));return true;
   }catch{return false;}
 }
+
+// Acknowledgement is limited to deliberate navigation to this exact public
+// edition. Never match a private workspace, unrelated book or external host.
+export function isFirstReadsReadingLink(candidate:string,approvedHref:string,storyId:string){
+  if(!/^[a-f0-9]{24}$/i.test(storyId))return false;
+  try{
+    const link=new URL(candidate),approved=new URL(approvedHref);
+    return link.protocol==="https:"&&link.origin===approved.origin&&
+      link.pathname==="/reader-view"&&approved.pathname==="/reader-view"&&
+      link.searchParams.get("storyId")===storyId&&approved.searchParams.get("storyId")===storyId&&
+      link.searchParams.get("openBook")==="1"&&approved.searchParams.get("openBook")==="1";
+  }catch{return false;}
+}
