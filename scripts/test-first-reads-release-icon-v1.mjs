@@ -66,3 +66,15 @@ test("all links to the exact approved edition acknowledge; other destinations do
     "javascript:alert(1)"
   ])assert.equal(isFirstReadsReadingLink(candidate,approved,id),false);
 });
+
+import {readFileSync} from "node:fs";
+test("staging navigation config retains its service and host guards",()=>{
+  const config=readFileSync(new URL("../next.config.ts",import.meta.url),"utf8");
+  assert.match(config,/RENDER_SERVICE_ID === "srv-dbi96qjbc2fs73af0i80"/);
+  assert.match(config,/RENDER_SERVICE_NAME === "nextscenes-public-staging"/);
+  assert.match(config,/\.\.\.\(isStaging \? \{/);
+  assert.match(config,/NEXT_PUBLIC_APP_URL: "https:\/\/staging\.nextscenes\.org"/);
+  assert.match(config,/value: "nextscenes-public-staging\.onrender\.com"/);
+  assert.match(config,/destination: "https:\/\/public-staging\.nextscenes\.org\/:path\*"/);
+  assert.match(config,/permanent: false/);
+});
