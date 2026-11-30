@@ -32,54 +32,32 @@ export default function FirstReadsNewReleaseIcon({storyId,href,language}:{storyI
   useEffect(()=>{
     setReady(false);setRead(false);
     if(!number||!authorizedAt||!recent({serialNumber:number,authorizedAt},Date.now()))return;
-    const locallyRead=()=>{try{return hasAcknowledgedRelease(storyId,number,window.localStorage);}catch{return false;}};
-    // The public site also remembers deliberate badge clicks even where
-    // cross-site browser storage prevents the application bridge working.
-    if(locallyRead()){setRead(true);setReady(true);return;}
     let origin="";
     try{origin=new URL(href).origin;}catch{return;}
     if(!APP_ORIGINS.has(origin))return;
-    const staging=location.hostname==="public-staging.nextscenes.org"||location.hostname==="nextscenes-public-staging.onrender.com";
-    if(staging!== (origin==="https://staging.nextscenes.org"||origin==="https://nextscenes-staging-frontend.onrender.com"))return;
-    let active=true;
-    const frame=document.createElement("iframe");
-    frame.hidden=true;frame.title="First Reads local read state";frame.referrerPolicy="no-referrer";
-    frame.setAttribute("sandbox","allow-scripts allow-same-origin");
-    const requestId=String(Date.now())+":"+Math.random().toString(36).slice(2);
+    const staging=location.hostname==="public-staging.nextscenes.org";
+    if(staging!==(origin==="https://staging.nextscenes.org"||origin==="https://nextscenes-staging-frontend.onrender.com"))return;
     function check(){
-      if(!recent({serialNumber:number!,authorizedAt:authorizedAt!},Date.now()))return;
-      if(locallyRead()){setRead(true);setReady(true);return;}
-      frame.contentWindow?.postMessage({type:"ns:firstReads:check:v1",requestId,storyId,serialNumber:number},origin);
+      setRead(hasAcknowledgedRelease(storyId,number!,document,location.hostname));
+      setReady(true);
     }
-    // The cover, the badge and Read the Book all lead to the same approved
-    // public edition. Persist before navigation, independent of iframe access.
     function acknowledgeNavigation(e:MouseEvent){
-      if(e.defaultPrevented||(e.type==="auxclick"?e.button!==1:e.button!==0))return;
+      if(!e.isTrusted||e.defaultPrevented||(e.type==="auxclick"?e.button!==1:e.button!==0))return;
       const link=e.target instanceof Element?e.target.closest("a[href]"):null;
       if(!(link instanceof HTMLAnchorElement)||!isFirstReadsReadingLink(link.href,href,storyId))return;
-      try{acknowledgeRelease(storyId,number!,window.localStorage);}catch{}
+      acknowledgeRelease(storyId,number!,document,location.hostname);
+      check();
     }
-    function receive(e:MessageEvent){
-      if(!active||e.origin!==origin||e.source!==frame.contentWindow||e.data?.type!=="ns:firstReads:result:v1"||e.data?.requestId!==requestId||typeof e.data.read!=="boolean")return;
-      if(e.data.read){try{acknowledgeRelease(storyId,number!,window.localStorage);}catch{}}
-      setRead(e.data.read||locallyRead());setReady(true);
-    }
-    function onVisible(){if(document.visibilityState==="visible")check();}
-    window.addEventListener("message",receive);window.addEventListener("pageshow",check);window.addEventListener("focus",check);document.addEventListener("visibilitychange",onVisible);
+    check();
+    // Cookies do not emit storage events; check on return and while visible.
+    const poll=window.setInterval(check,1000);
+    window.addEventListener("pageshow",check);window.addEventListener("focus",check);
+    document.addEventListener("visibilitychange",check);
     document.addEventListener("click",acknowledgeNavigation,true);
     document.addEventListener("auxclick",acknowledgeNavigation,true);
-    window.addEventListener("storage",check);
-    frame.addEventListener("load",check);frame.src=origin+"/first-reads-release-state.html?v=2";document.body.appendChild(frame);
-    const timer=window.setTimeout(()=>{if(active)setReady(true);},2500);
-    const poll=window.setInterval(check,10000);
-    return()=>{active=false;clearTimeout(timer);clearInterval(poll);window.removeEventListener("message",receive);window.removeEventListener("pageshow",check);window.removeEventListener("focus",check);document.removeEventListener("visibilitychange",onVisible);document.removeEventListener("click",acknowledgeNavigation,true);document.removeEventListener("auxclick",acknowledgeNavigation,true);window.removeEventListener("storage",check);frame.remove();};
+    return()=>{clearInterval(poll);window.removeEventListener("pageshow",check);window.removeEventListener("focus",check);document.removeEventListener("visibilitychange",check);document.removeEventListener("click",acknowledgeNavigation,true);document.removeEventListener("auxclick",acknowledgeNavigation,true);};
   },[storyId,href,number,authorizedAt]);
   if(!ready||read||!recent(release,now))return null;
   const label=language==="fr"?"Nouvel épisode à lire":"New serial available";
-  return <a href={href} onClick={()=>{
-    if(release&&recent(release,Date.now())){
-      try{acknowledgeRelease(storyId,release.serialNumber,window.localStorage);}catch{}
-      setRead(true);
-    }
-  }} aria-label={label} className={styles.hitArea} data-first-reads-new-release="true"><span className={styles.badge}><svg aria-hidden="true" viewBox="0 0 40 40" width="20" height="20" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 16Q13 11 6 13v16q8-1 14 4 6-5 14-4V13q-7-2-14 3v17"/><path d="m32 2 1.6 5.4L39 9l-5.4 1.6L32 16l-1.6-5.4L25 9l5.4-1.6Z" fill="#fff" stroke="none"/></svg></span></a>;
+  return <a href={href} aria-label={label} className={styles.hitArea} data-first-reads-new-release="true"><span className={styles.badge}><svg aria-hidden="true" viewBox="0 0 40 40" width="20" height="20" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 16Q13 11 6 13v16q8-1 14 4 6-5 14-4V13q-7-2-14 3v17"/><path d="m32 2 1.6 5.4L39 9l-5.4 1.6L32 16l-1.6-5.4L25 9l5.4-1.6Z" fill="#fff" stroke="none"/></svg></span></a>;
 }
