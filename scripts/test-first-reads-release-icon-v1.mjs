@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {isRecentFirstReadsRelease,hasAcknowledgedRelease,acknowledgeRelease,isFirstReadsReadingLink} from "../app/lib/firstReadsReleaseIndicatorV1.ts";
+import {isRecentFirstReadsRelease,hasAcknowledgedRelease,acknowledgeRelease,isFirstReadsReadingLink,firstReadsCookieKey} from "../app/lib/firstReadsReleaseIndicatorV1.ts";
 const start=Date.parse("2026-11-25T08:49:02.000Z");
 const one={serialNumber:1,authorizedAt:new Date(start).toISOString()};
 test("display at authorization and remain eligible after 36 hours or a week",()=>{
@@ -9,22 +9,27 @@ test("display at authorization and remain eligible after 36 hours or a week",()=
   assert.equal(isRecentFirstReadsRelease(one,start+36*3600000),true);
   assert.equal(isRecentFirstReadsRelease(one,start+7*86400000),true);
 });
-test("persistent acknowledgement is per book and serial, including legacy records",()=>{
+test("shared cookie acknowledges in both directions without mixing books or environments",()=>{
   const id="6b031e6fa85e87384e4e27a5",other="1234567890abcdef12345678";
-  const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};
-  m.set("ns.firstReads.read.v1:"+id,JSON.stringify({serialNumber:1,until:start}));
-  assert.equal(hasAcknowledgedRelease(id,1,storage),true);
-  assert.equal(hasAcknowledgedRelease(other,1,storage),false);
-  assert.equal(hasAcknowledgedRelease(id,2,storage),false);
-  assert.equal(acknowledgeRelease(id,2,storage),true);
-  assert.equal(acknowledgeRelease(id,1,storage),false);
-  assert.equal(hasAcknowledgedRelease(id,2,storage),true);
-  assert.equal(hasAcknowledgedRelease(id,3,storage),false);
+  const app="app.nextscenes.org",pub="nextscenes.org",stage="staging.nextscenes.org";
+  const m=new Map(),jar={get cookie(){return [...m].map(([k,v])=>k+"="+v).join("; ")},set cookie(s){const [pair]=s.split(";");const [k,v]=pair.split("=");m.set(k,v);}};
+  assert.equal(hasAcknowledgedRelease(id,1,jar,pub),false);
+  assert.equal(acknowledgeRelease(id,1,jar,app),true);
+  assert.equal(hasAcknowledgedRelease(id,1,jar,pub),true);
+  assert.equal(hasAcknowledgedRelease(id,1,jar,"www.nextscenes.org"),true);
+  assert.equal(hasAcknowledgedRelease(id,1,jar,stage),false);
+  assert.equal(hasAcknowledgedRelease(other,1,jar,pub),false);
+  assert.equal(hasAcknowledgedRelease(id,2,jar,pub),false);
+  assert.equal(acknowledgeRelease(id,2,jar,pub),true);
+  assert.equal(hasAcknowledgedRelease(id,2,jar,app),true);
+  assert.equal(acknowledgeRelease(id,1,jar,app),false);
+  assert.equal(firstReadsCookieKey(id,"nextscenes.org.evil.com"),"");
+  assert.equal(acknowledgeRelease(id,3,jar,"example.com"),false);
 });
-test("blocked storage does not throw",()=>{
-  const storage={getItem(){throw Error("blocked")},setItem(){throw Error("blocked")}};
-  assert.equal(hasAcknowledgedRelease("6b031e6fa85e87384e4e27a5",1,storage),false);
-  assert.equal(acknowledgeRelease("6b031e6fa85e87384e4e27a5",1,storage),false);
+test("blocked cookies fail open without independent local storage",()=>{
+  const jar={get cookie(){throw Error("blocked")},set cookie(s){throw Error("blocked")}};
+  assert.equal(hasAcknowledgedRelease("6b031e6fa85e87384e4e27a5",1,jar,"nextscenes.org"),false);
+  assert.equal(acknowledgeRelease("6b031e6fa85e87384e4e27a5",1,jar,"nextscenes.org"),false);
 });
 test("no release, invalid date, or chapter-one-only metadata cannot show the icon",()=>{
   for(const r of [null,{...one,serialNumber:0},{...one,authorizedAt:"invalid"}])assert.equal(isRecentFirstReadsRelease(r,start),false);
