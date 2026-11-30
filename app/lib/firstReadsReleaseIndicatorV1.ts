@@ -1,22 +1,36 @@
 export type FirstReadsRelease={serialNumber:number;authorizedAt:string};
-type LocalStore=Pick<Storage,"getItem"|"setItem">;
+type CookieJar={cookie:string};
 export function isRecentFirstReadsRelease(r:FirstReadsRelease|null,now:number) {
   if(!r||!Number.isSafeInteger(r.serialNumber)||r.serialNumber<1)return false;
   const at=Date.parse(r.authorizedAt);
-  // Historical name: no age cutoff for authorized serials.
   return Number.isFinite(at)&&at<=now;
 }
-function key(id:string){return /^[a-f0-9]{24}$/i.test(id)?"ns.firstReads.read.v1:"+id.toLowerCase():"";}
-export function hasAcknowledgedRelease(id:string,n:number,storage:LocalStore){
-  const k=key(id);if(!k||!Number.isSafeInteger(n)||n<1)return false;
-  try{return JSON.parse(storage.getItem(k)||"null")?.serialNumber===n;}catch{return false;}
+// Identical functional cookie format on the public website and application.
+// Do not import old origin-local records: some were written automatically.
+export function firstReadsCookieKey(id:string,hostname:string){
+  const env=["nextscenes.org","www.nextscenes.org","app.nextscenes.org"].includes(hostname)?"p":
+    ["public-staging.nextscenes.org","staging.nextscenes.org"].includes(hostname)?"s":"";
+  return env&&/^[a-f0-9]{24}$/i.test(id)?"ns_fr_ack_v2_"+env+"_"+id.toLowerCase():"";
 }
-export function acknowledgeRelease(id:string,n:number,storage:LocalStore){
-  const k=key(id);if(!k||!Number.isSafeInteger(n)||n<1)return false;
+function acknowledgedNumber(id:string,hostname:string,jar:CookieJar){
+  const key=firstReadsCookieKey(id,hostname);
+  if(!key)return 0;
   try{
-    const previous=JSON.parse(storage.getItem(k)||"null");
-    if(Number.isSafeInteger(previous?.serialNumber)&&previous.serialNumber>=n)return false;
-    storage.setItem(k,JSON.stringify({serialNumber:n}));return true;
+    const value=jar.cookie.split(";").map(part=>part.trim()).find(part=>part.startsWith(key+"="))?.slice(key.length+1);
+    const number=Number(value);
+    return /^\d+$/.test(value||"")&&Number.isSafeInteger(number)&&number>0?number:0;
+  }catch{return 0;}
+}
+export function hasAcknowledgedRelease(id:string,n:number,jar:CookieJar,hostname:string){
+  return Number.isSafeInteger(n)&&n>0&&acknowledgedNumber(id,hostname,jar)===n;
+}
+export function acknowledgeRelease(id:string,n:number,jar:CookieJar,hostname:string){
+  const key=firstReadsCookieKey(id,hostname);
+  if(!key||!Number.isSafeInteger(n)||n<1)return false;
+  try{
+    if(acknowledgedNumber(id,hostname,jar)>=n)return false;
+    jar.cookie=key+"="+n+"; Domain=nextscenes.org; Path=/; Max-Age=31536000; Secure; SameSite=Lax";
+    return hasAcknowledgedRelease(id,n,jar,hostname);
   }catch{return false;}
 }
 
