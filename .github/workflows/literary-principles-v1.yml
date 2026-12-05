@@ -1,0 +1,39 @@
+name: Literary Principles public verification
+on:
+  pull_request:
+    branches: [feature/publishing-services-v1-20261124, main]
+    paths:
+      - 'app/**/principes-litteraires/**'
+      - 'app/literary-principles/**'
+      - 'app/**/faq/page.tsx'
+      - 'app/faq/page.tsx'
+      - 'components/SiteFooter.tsx'
+      - 'components/SiteNav.tsx'
+      - 'app/sitemap.ts'
+      - '.github/workflows/literary-principles-v1.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Verify localized navigation and help anchors
+        run: |
+          node - <<'JS'
+          const fs = require('fs'), assert = require('assert/strict');
+          const read = p => fs.readFileSync(p,'utf8');
+          for(const [route,faq] of [['/literary-principles','/faq'],['/fr/principes-litteraires','/fr/faq']]){
+            assert(read('app'+route+'/page.tsx').includes(faq+'#literary-guidance'));
+            assert(read('app'+faq+'/page.tsx').includes('id="literary-guidance"'));
+            assert(read('app'+faq+'/page.tsx').includes(route));
+            for(const p of ['components/SiteFooter.tsx','components/SiteNav.tsx','app/sitemap.ts']) assert(read(p).includes(route));
+          }
+          JS
