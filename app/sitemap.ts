@@ -39,6 +39,8 @@ const routes = [
   { path: "/fr/politique-illustrations-televersements", priority: 0.55, changeFrequency: "yearly" },
   { path: "/plain-language-terms", priority: 0.55, changeFrequency: "yearly" },
   { path: "/fr/conditions-simples", priority: 0.55, changeFrequency: "yearly" },
+  { path: "/literary-principles", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/fr/principes-litteraires", priority: 0.6, changeFrequency: "monthly" },
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/fr/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/publishing-services", priority: 0.75, changeFrequency: "monthly" },
