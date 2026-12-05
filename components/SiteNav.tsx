@@ -50,6 +50,7 @@ const ROUTE_PAIRS: Array<[string, string]> = [
   ["/safety", "/fr/safety"],
   ["/terms", "/fr/terms"],
   ["/ai-principles", "/fr/principes-ia"],
+  ["/literary-principles", "/fr/principes-litteraires"],
 
   ["/writers", "/fr/auteurs"],
   ["/writer-rights", "/fr/droits-des-auteurs"],
