@@ -54,6 +54,20 @@ export default function FAQPage() {
           Each mode establishes clear decision rules and responsibility structures.
         </p>
 
+        <h2 className="ns-h2" id="literary-guidance">What is Literary Guidance?</h2>
+        <p className="ns-p">
+          In editable Novel/Story scenes and proposals in Writer Studio, Literary Guidance
+          checks selected English and French terms locally in your browser. When a term
+          is detected, an advisory below the editor may identify paragraphs to review.
+          Consider whether the same idea could be expressed respectfully without losing its literary impact.
+        </p>
+        <p className="ns-p">
+          This limited word check does not judge context, assess every expression or guarantee
+          that a text meets publication standards. It does not send manuscript text elsewhere
+          for this check, automatically rewrite your work or prevent you from saving your draft.
+          Read our <a href="/literary-principles">Literary Principles</a> for the philosophy behind it.
+        </p>
+
         <h2 className="ns-h2">Are my projects private?</h2>
         <p className="ns-p">
           Privacy depends on each project's visibility, membership and writing mode.
