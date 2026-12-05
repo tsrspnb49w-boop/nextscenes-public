@@ -55,6 +55,22 @@ export default function FAQFrPage() {
           Chaque mode impose des règles de décision et de responsabilité.
         </p>
 
+        <h2 className="ns-h2" id="literary-guidance">Que sont les conseils littéraires ?</h2>
+        <p className="ns-p">
+          Dans les scènes et propositions modifiables des projets Roman/Récit de l’atelier
+          d’écriture, les conseils littéraires vérifient localement dans votre navigateur
+          certains termes anglais et français. Lorsqu’un terme est détecté, un message sous
+          l’éditeur peut indiquer les paragraphes à relire. Réfléchissez à la possibilité
+          d’exprimer la même idée avec respect, sans en diminuer la portée littéraire.
+        </p>
+        <p className="ns-p">
+          Ce contrôle lexical limité ne juge pas le contexte, ne couvre pas toutes les
+          expressions et ne garantit pas la conformité aux critères de publication.
+          Il ne transmet pas le texte du manuscrit à un service externe pour ce contrôle,
+          ne réécrit pas automatiquement votre texte et ne vous empêche pas d’enregistrer
+          votre brouillon. Découvrez nos <a href="/fr/principes-litteraires">Principes littéraires</a>.
+        </p>
+
         <h2 className="ns-h2">Mes projets sont-ils privés ?</h2>
         <p className="ns-p">
           La confidentialité dépend de la visibilité du projet, de ses membres et
