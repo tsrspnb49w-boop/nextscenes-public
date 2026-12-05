@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { EditorialSpotlight } from "@/app/lib/publicEditorialSpotlight";
 import { FEATURED_STORIES, FEATURED_STORIES_FR, type FeaturedStory } from "@/app/lib/featuredStories";
-import PublicCommunityThreadsV1 from "./PublicCommunityThreadsV1";
+import PublicCommunityPreviewV1 from "./PublicCommunityPreviewV1";
 import DevelopingStoriesV1 from "./DevelopingStoriesV1";
 import ResolvedPublicStoryLink from "./ResolvedPublicStoryLink";
 import EditorialSpotlightImage from "./EditorialSpotlightImage";
@@ -63,7 +63,7 @@ const copy = {
     confidence: "Free core participation · No tour required · Explore at your own pace",
     covers: "Stories in progress & published books",
     communityEyebrow: "COMMUNITY CONVERSATIONS",
-    communityTitle: "Stories come alive in conversation.",
+    communityTitle: "Community Conversations",
     communityLead: "Live Feedback from public storylines and Writer Studio Reader Response. Read the comments, see replies and continue the discussion. Private and Beta Feedback remain protected.",
     joinCommunity: "Explore public storylines",
     discuss: "Open public story",
@@ -120,7 +120,7 @@ const copy = {
     confidence: "Participation de base gratuite · Aucun parcours imposé · Explorez à votre rythme",
     covers: "Récits en cours et livres publiés",
     communityEyebrow: "DISCUSSIONS DE LA COMMUNAUTÉ",
-    communityTitle: "Les histoires vivent dans les échanges.",
+    communityTitle: "Conversations communautaires",
     communityLead: "Retours en direct des récits publics et des réponses aux lecteurs dans Writer Studio. Consultez les commentaires et leurs réponses. Les échanges privés restent protégés.",
     joinCommunity: "Explorer les histoires publiques",
     discuss: "Ouvrir ce récit public",
@@ -409,10 +409,8 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
 
       <section className={styles.community} id="community" aria-label={t.communityTitle}>
         <div className={styles.wrap}>
-          <div className={styles.eyebrow}>{t.communityEyebrow}</div>
           <h2>{t.communityTitle}</h2>
-          <PublicCommunityThreadsV1 language={language} appUrl={appUrl} />
-          <Link className={styles.textLink} href={storiesHref}>{t.joinCommunity} →</Link>
+          <PublicCommunityPreviewV1 language={language} />
         </div>
       </section>
 

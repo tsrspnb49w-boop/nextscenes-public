@@ -1,0 +1,26 @@
+name: Public community entrance verification
+on:
+  pull_request:
+    branches: [feature/publishing-services-v1-20261124, main]
+    paths:
+      - 'components/SiteNav.tsx'
+      - 'components/PublicHomepageV2.tsx'
+      - 'components/PublicCommunityPreviewV1*'
+      - 'app/community/route.ts'
+      - 'test/publicCommunityEntranceV1.test.js'
+      - '.github/workflows/public-community-entrance-v1.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test test/publicCommunityEntranceV1.test.js test/publicCommunityCourtesyV1.test.js test/publicCommunityTargetedRepliesV1.test.js
+      - run: npx tsc --noEmit
+      - run: npm run build
