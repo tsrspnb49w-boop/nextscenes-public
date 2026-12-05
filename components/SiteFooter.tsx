@@ -95,6 +95,9 @@ export default function SiteFooter() {
             {isFR ? "Plateforme" : "Platform"}
           </div>
           <div className="ns-footer-links ns-footer-links-stack">
+            <Link href={isFR ? "/fr/principes-litteraires" : "/literary-principles"} className="ns-footer-link">
+              {isFR ? "Principes littéraires" : "Literary Principles"}
+            </Link>
             <Link href={`${base}/terms`} className="ns-footer-link">
               {isFR ? "Conditions d’utilisation" : "Terms of Service"}
             </Link>
