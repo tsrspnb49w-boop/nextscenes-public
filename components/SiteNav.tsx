@@ -131,7 +131,7 @@ export default function SiteNav() {
     () => [
       { href: "/", frHref: "", en: "Home", fr: "Accueil" },
       { href: "/help", frHref: "/help", en: "Help", fr: "Aide" },
-      { href: "/#community", frHref: "#community", en: "Community", fr: "Communauté" },
+      { href: "/community", frHref: "/community", en: "Community", fr: "Communauté" },
     ],
     []
   );
@@ -155,6 +155,7 @@ export default function SiteNav() {
   );
 
   function localizedHref(link: { href: string; frHref?: string; appRoute?: boolean }) {
+    if (link.href === "/community") return `/community?lang=${isFR ? "fr" : "en"}`;
     if (link.appRoute) return `${APP_URL}${link.href}?lang=${isFR ? "fr" : "en"}`;
     if (!isFR) return link.href;
     return `${base}${link.frHref || link.href}`;
