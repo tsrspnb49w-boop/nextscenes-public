@@ -7905,3 +7905,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Public More menu only: preserve the panel, arrow, item spacing and language menu. */
+.ns-topbar .ns-more-menu-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  margin-inline: -3px;
+  padding-inline: 3px;
+}
+
+.ns-topbar .ns-more-menu .ns-more-item {
+  flex: 0 0 auto;
+  font-weight: 400 !important;
+}
