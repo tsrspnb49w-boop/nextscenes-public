@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -171,9 +171,42 @@ export default function SiteNav() {
   const [langOpen, setLangOpen] = useState(false);
 
   const moreWrapRef = useRef<HTMLDivElement>(null);
+  const moreScrollRef = useRef<HTMLDivElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const langWrapRef = useRef<HTMLDivElement>(null);
   const langButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Fit the list to the actual visible viewport, leaving the outer arrow intact.
+  useLayoutEffect(() => {
+    if (!moreOpen) return;
+    const scroller = moreScrollRef.current;
+    const panel = scroller?.parentElement;
+    if (!scroller || !panel) return;
+    const viewport = window.visualViewport;
+
+    function fitMenu() {
+      if (!scroller || !panel) return;
+      const bottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const style = window.getComputedStyle(panel);
+      const lowerInset = (parseFloat(style.paddingBottom) || 0) + (parseFloat(style.borderBottomWidth) || 0);
+      const available = Math.max(0, Math.floor(bottom - scroller.getBoundingClientRect().top - lowerInset - 12));
+      scroller.style.maxHeight = `${available}px`;
+    }
+
+    fitMenu();
+    window.addEventListener("resize", fitMenu);
+    window.addEventListener("scroll", fitMenu, { passive: true });
+    viewport?.addEventListener("resize", fitMenu);
+    viewport?.addEventListener("scroll", fitMenu);
+    return () => {
+      window.removeEventListener("resize", fitMenu);
+      window.removeEventListener("scroll", fitMenu);
+      viewport?.removeEventListener("resize", fitMenu);
+      viewport?.removeEventListener("scroll", fitMenu);
+      scroller.style.maxHeight = "";
+      scroller.scrollTop = 0;
+    };
+  }, [moreOpen]);
 
   const closeAllMenus = useCallback(() => {
     setMoreOpen(false);
@@ -304,21 +337,23 @@ export default function SiteNav() {
                 role="menu"
                 aria-label={isFR ? "Plus de liens" : "More links"}
               >
-                {MORE.map((l) => {
-                  const href = localizedHref(l);
-
-                  return (
-                    <Link
-                      key={href}
-                      href={href}
-                      className="ns-more-item"
-                      role="menuitem"
-                      onClick={closeAllMenus}
-                    >
-                      {isFR ? l.fr : l.en}
-                    </Link>
-                  );
-                })}
+                <div className="ns-more-menu-scroll" ref={moreScrollRef} role="presentation">
+                  {MORE.map((l) => {
+                    const href = localizedHref(l);
+  
+                    return (
+                      <Link
+                        key={href}
+                        href={href}
+                        className="ns-more-item"
+                        role="menuitem"
+                        onClick={closeAllMenus}
+                      >
+                        {isFR ? l.fr : l.en}
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
