@@ -7923,3 +7923,54 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   flex: 0 0 auto;
   font-weight: 400 !important;
 }
+
+/* Mobile public navigation: keep menus out of header layout and within the screen. */
+@media (max-width: 760px) {
+  .ns-topbar .ns-topbar-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .ns-topbar .ns-brand {
+    min-width: 0 !important;
+    width: auto !important;
+    flex: 0 0 auto !important;
+    order: -1 !important;
+  }
+  .ns-topbar .ns-links,
+  .ns-topbar .ns-topbar-right {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    order: 0 !important;
+  }
+  .ns-topbar .ns-links > .ns-more,
+  .ns-topbar .ns-topbar-right > .ns-langdrop {
+    position: static !important;
+    flex: 0 0 auto !important;
+  }
+  .ns-topbar .ns-more-menu,
+  .ns-topbar .ns-lang-menu {
+    position: absolute !important;
+    top: calc(100% + 6px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  .ns-topbar .ns-lang-menu {
+    max-width: 260px !important;
+    max-height: 50vh !important;
+    overflow-y: auto !important;
+  }
+}
