@@ -1,0 +1,24 @@
+import Link from "next/link";
+import AnalyticsPrivacyV1 from "@/components/AnalyticsPrivacyV1";
+import { buildMetadata } from "@/app/seo";
+
+export const metadata = buildMetadata({
+  title: "Privacy preferences | NextScenes",
+  description: "Manage your optional analytics preferences on NextScenes.",
+  path: "/privacy-preferences",
+  locale: "en",
+  noIndex: true,
+  languages: { en: "/privacy-preferences", fr: "/fr/privacy-preferences" },
+});
+
+export default function PrivacyPreferencesPage() {
+  return (
+    <div className="ns-page">
+      <h1 className="ns-h1">Privacy preferences</h1>
+      <section className="ns-section ns-paper" style={{ marginTop:18,maxWidth:500 }}>
+        <AnalyticsPrivacyV1 standalone />
+        <p className="ns-p" style={{fontSize:"0.875rem",marginTop:12}}><Link href="/">Return to homepage</Link></p>
+      </section>
+    </div>
+  );
+}

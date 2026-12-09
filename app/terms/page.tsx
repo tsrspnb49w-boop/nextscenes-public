@@ -1,9 +1,9 @@
 // app/terms/page.tsx
-// Build: 2026-02-beta-terms-v1
+// Build: 2026-12-public-terms-v2
 
 export const metadata = {
   title: "Terms of Service | NextScenes",
-  description: "Beta Terms of Service for the NextScenes platform.",
+  description: "Terms of Service for the NextScenes platform.",
 };
 
 export default function TermsPage() {
@@ -11,26 +11,21 @@ export default function TermsPage() {
     <main className="ns-page">
       <h1 className="ns-h1">Terms of Service</h1>
 
-      <p className="ns-subtitle">NextScenes Beta Program</p>
+      <p className="ns-subtitle">NextScenes platform</p>
 
       <section className="ns-section ns-paper" style={{ marginTop: 18 }}>
         <p className="ns-p">
-          <strong>Last updated:</strong> February 2026
+          <strong>Last updated:</strong> 9 December 2026
         </p>
 
         <h2 className="ns-h2">1. Introduction</h2>
         <p className="ns-p">
-          NextScenes is a collaborative storytelling platform currently operating
-          in a limited beta phase. By accessing or using the platform, you agree
-          to these Terms of Service. This beta version is experimental. Features
-          may change, improve, or be removed without notice.
+          NextScenes is a platform for reading, creative writing and collaborative storytelling. By accessing or using the platform, you agree to these Terms of Service. Features may change, improve, or be removed as the platform develops.
         </p>
 
-        <h2 className="ns-h2">2. Beta status</h2>
+        <h2 className="ns-h2">2. Platform access</h2>
         <p className="ns-p">
-          NextScenes is not a public release. Access may be restricted, revoked,
-          or modified. We may adjust platform structure, writing modes, or access
-          permissions during the beta period.
+          The public website is open to readers and visitors. Some application features require registration or appropriate permissions. Access may be restricted, revoked or modified in accordance with these Terms. We may adjust platform structure, writing modes and access permissions as the platform evolves.
         </p>
 
         <h2 className="ns-h2">3. User responsibilities</h2>
@@ -60,31 +55,30 @@ export default function TermsPage() {
         <p className="ns-p">
           You may not harass other users, impersonate others, attempt unauthorized
           access, exploit vulnerabilities, or interfere with platform stability.
-          Beta access may be suspended for violations.
+          Access may be suspended for violations.
         </p>
 
         <h2 className="ns-h2">7. Availability</h2>
         <p className="ns-p">
-          The beta platform is provided “as is.” We do not guarantee continuous
+          The platform is provided “as is.” We do not guarantee continuous
           availability, permanent storage, or error-free performance.
         </p>
 
         <h2 className="ns-h2">8. Termination</h2>
         <p className="ns-p">
           We may suspend or terminate access if these Terms are violated, platform
-          security is threatened, or beta access is restructured.
+          security is threatened, or access arrangements are restructured.
         </p>
 
         <h2 className="ns-h2">9. Changes</h2>
         <p className="ns-p">
-          These Terms may evolve during beta. Continued use of the platform
+          These Terms may be updated as the platform evolves. Continued use of the platform
           indicates acceptance of updates.
         </p>
 
         <h2 className="ns-h2">10. Contact</h2>
         <p className="ns-p">
-          For questions regarding these Terms, contact the beta support email
-          provided in your invitation.
+          For questions regarding these Terms, contact <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
       </section>
 

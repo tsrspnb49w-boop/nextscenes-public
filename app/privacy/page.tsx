@@ -1,9 +1,9 @@
 // app/privacy/page.tsx
-// Build: 2026-02-beta-privacy-v1
+// Build: 2026-12-public-privacy-v2
 
 export const metadata = {
   title: "Privacy Policy | NextScenes",
-  description: "Beta Privacy Policy for the NextScenes platform.",
+  description: "Privacy Policy for the NextScenes platform.",
 };
 
 export default function PrivacyPage() {
@@ -11,17 +11,18 @@ export default function PrivacyPage() {
     <main className="ns-page">
       <h1 className="ns-h1">Privacy Policy</h1>
 
-      <p className="ns-subtitle">NextScenes Beta Program</p>
+      <p className="ns-subtitle">NextScenes platform</p>
 
       <section className="ns-section ns-paper" style={{ marginTop: 18 }}>
         <p className="ns-p">
-          <strong>Last updated:</strong> 26 November 2026
+          <strong>Last updated:</strong> 9 December 2026
         </p>
+
+        <p className="ns-p"><strong><a href="/audience-intelligence/privacy" style={{ color:"#175b43",textDecoration:"underline" }}>NextScenes Audience Intelligence Privacy Notice</a></strong></p>
 
         <h2 className="ns-h2">1. Overview</h2>
         <p className="ns-p">
-          NextScenes respects user privacy. During beta, we collect only limited
-          information necessary to operate the platform.
+          NextScenes respects user privacy. We collect information necessary to operate and protect the platform, as described below.
         </p>
 
         <h2 className="ns-h2">2. Information we collect</h2>
@@ -41,14 +42,12 @@ export default function PrivacyPage() {
         <p className="ns-p">
           Content may be visible to story participants and readers depending on
           story settings. Administrators may review content for moderation and
-          safety purposes. Beta testers should not treat the platform as private
-          storage.
+          safety purposes. Please keep independent backups of important creative work.
         </p>
 
         <h2 className="ns-h2">5. Data storage</h2>
         <p className="ns-p">
-          Data is stored using standard hosting services. As a beta system, data
-          loss is unlikely but possible. Keep personal backups of important work.
+          Data is stored using standard hosting services. No online service can guarantee against data loss. Keep personal backups of important work.
         </p>
 
         <h2 className="ns-h2">6. Cookies and sessions</h2>
@@ -59,9 +58,7 @@ export default function PrivacyPage() {
 
         <h2 className="ns-h2">7. Data deletion</h2>
         <p className="ns-p">
-          You may request account deletion via the beta support email provided in
-          your invitation. Account data will be removed. Published collaborative
-          canon may remain if required for story integrity.
+          You may request account deletion by contacting <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Account data will be removed or anonymized following a valid request, subject to records that must be retained. Published collaborative canon may remain if required for story integrity. See our <a href="/data-deletion">data deletion instructions</a> for additional information, including Facebook Login data.
         </p>
 
         <h2 className="ns-h2">8. Security</h2>
@@ -72,16 +69,14 @@ export default function PrivacyPage() {
 
         <h2 className="ns-h2">9. Changes</h2>
         <p className="ns-p">
-          This policy may be updated during beta. Updated versions will include a
+          This policy may be updated as the platform evolves. Updated versions will include a
           revised “Last updated” date.
         </p>
 
         <h2 className="ns-h2">10. Contact</h2>
         <p className="ns-p">
-          For privacy-related questions, contact the beta support email provided
-          in your invitation.
+          For privacy-related questions, contact <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
-        <p className="ns-p"><a href="/audience-intelligence/privacy">For information about our private administrative reporting service, see the Audience Intelligence Privacy Notice.</a></p>
       </section>
 
 
