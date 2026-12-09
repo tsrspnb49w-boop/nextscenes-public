@@ -53,19 +53,19 @@ export default function AnalyticsPrivacyV1({ standalone = false }: { standalone?
   if (!ready) return standalone ? <p role="status">{fr ? "Chargement de vos préférences…" : "Loading your preferences…"}</p> : footerLink;
   const panel = (
     <section aria-label={fr ? "Préférences de confidentialité" : "Privacy preferences"} style={{
-      ...(standalone ? {width:"100%",maxWidth:640} : {
+      ...(standalone ? {width:"100%",maxWidth:420,fontSize:"0.875rem"} : {
         position:"fixed",bottom:"max(12px, env(safe-area-inset-bottom))",left:"max(12px, env(safe-area-inset-left))",
-        width:"min(340px, calc(100% - 24px))",maxHeight:"calc(100dvh - 32px)",overflowY:"auto",zIndex:1000,
-        boxShadow:"0 5px 24px rgba(15,60,45,.12)",fontSize:"0.85rem"
+        width:"min(310px, calc(100% - 24px))",maxHeight:"calc(100dvh - 32px)",overflowY:"auto",zIndex:1000,
+        boxShadow:"0 5px 24px rgba(15,60,45,.12)",fontSize:"0.8125rem"
       }),
       boxSizing:"border-box",background:"#FAF8F2",color:"#173d32",border:"1px solid #D7E1D8",borderRadius:12,
-      padding:standalone ? 20 : 12,lineHeight:1.5
+      padding:standalone ? 14 : 10,lineHeight:1.45
     }}>
-      {standalone ? <h2 className="ns-h2" style={{marginTop:0}}>{fr ? "Statistiques facultatives" : "Optional analytics"}</h2> : <strong>{fr ? "Vos préférences" : "Your privacy choices"}</strong>}
+      <strong>{fr ? "Cookies facultatifs" : "Optional cookies"}</strong>
       {standalone && !error && <p role="status" style={{margin:"6px 0"}}>{savedNow ? (fr ? "Préférence enregistrée. " : "Preference saved. ") : ""}{choice === "yes" ? (fr ? "Statistiques facultatives : activées." : "Optional analytics: on.") : choice === "no" ? (fr ? "Statistiques facultatives : désactivées." : "Optional analytics: off.") : (fr ? "Aucun choix enregistré. Les statistiques sont désactivées." : "No choice saved. Analytics are off.")}</p>}
-      <p style={{margin:"6px 0 12px"}}>{fr
-        ? "Avec votre accord, Google Analytics utilise des cookies facultatifs pour nous aider à comprendre la fréquentation du site et à améliorer NextScenes. Votre choix ne change pas votre accès."
-        : "With your permission, Google Analytics uses optional cookies to help us understand visits and improve NextScenes. Your choice does not affect your access."}{" "}
+      <p style={{margin:"4px 0 8px"}}>{fr
+        ? "Avec votre accord, les cookies Google Analytics nous aident à améliorer NextScenes. Votre accès reste inchangé."
+        : "With your permission, Google Analytics cookies help us improve NextScenes. Your access stays the same."}{" "}
         <Link href={policyPath} style={{color:"#175b43",textDecoration:"underline"}}>{fr ? "En savoir plus" : "Learn more"}</Link>
       </p>
       <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8}}>
