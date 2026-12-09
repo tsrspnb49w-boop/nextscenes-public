@@ -56,7 +56,7 @@ export default function PrivacyPage() {
 
         <h2 className="ns-h2">7. Data deletion</h2>
         <p className="ns-p">
-          You may request account deletion by contacting <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Published collaborative canon may remain if required for story integrity. See our <a href="/data-deletion">data deletion instructions</a> for additional information, including Facebook Login data.
+          You may request account deletion by contacting <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Account data will be removed or anonymized following a valid request, subject to records that must be retained. Published collaborative canon may remain if required for story integrity. See our <a href="/data-deletion">data deletion instructions</a> for additional information, including Facebook Login data.
         </p>
 
         <h2 className="ns-h2">8. Security</h2>
