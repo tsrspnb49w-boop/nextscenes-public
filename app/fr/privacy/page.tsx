@@ -1,9 +1,9 @@
 // app/fr/privacy/page.tsx
-// Build: 2026-02-beta-privacy-fr-v1
+// Build: 2026-12-public-privacy-fr-v2
 
 export const metadata = {
   title: "Politique de confidentialité | NextScenes",
-  description: "Politique de confidentialité bêta de la plateforme NextScenes.",
+  description: "Politique de confidentialité de la plateforme NextScenes.",
 };
 
 export default function PrivacyFrPage() {
@@ -11,18 +11,18 @@ export default function PrivacyFrPage() {
     <main className="ns-page">
       <h1 className="ns-h1">Politique de Confidentialité</h1>
 
-      <p className="ns-subtitle">Programme Bêta NextScenes</p>
+      <p className="ns-subtitle">Plateforme NextScenes</p>
 
       <section className="ns-section ns-paper" style={{ marginTop: 18 }}>
         <p className="ns-p">
-          <strong>Dernière mise à jour :</strong> 26 novembre 2026
+          <strong>Dernière mise à jour :</strong> 9 décembre 2026
         </p>
+
+        <p className="ns-p"><strong><a href="/fr/audience-intelligence/privacy" style={{ color:"#175b43",textDecoration:"underline" }}>Notice de confidentialité de NextScenes Audience Intelligence</a></strong></p>
 
         <h2 className="ns-h2">1. Présentation</h2>
         <p className="ns-p">
-          NextScenes respecte la vie privée de ses utilisateurs. Pendant la phase
-          bêta, nous collectons uniquement les informations nécessaires au
-          fonctionnement.
+          NextScenes respecte la vie privée de ses utilisateurs. Nous collectons les informations nécessaires au fonctionnement et à la protection de la plateforme, comme indiqué ci-dessous.
         </p>
 
         <h2 className="ns-h2">2. Données collectées</h2>
@@ -35,7 +35,7 @@ export default function PrivacyFrPage() {
         <h2 className="ns-h2">3. Utilisation des données</h2>
         <p className="ns-p">
           Les données sont utilisées pour faire fonctionner la plateforme, gérer
-          les modes d’écriture et la gouvernance, répondre aux retours bêta,
+          les modes d’écriture et la gouvernance, répondre aux retours des utilisateurs,
           améliorer la stabilité et surveiller la sécurité.
         </p>
 
@@ -43,14 +43,13 @@ export default function PrivacyFrPage() {
         <p className="ns-p">
           Le contenu peut être visible par les participants et lecteurs selon les
           paramètres de l’histoire. Les administrateurs peuvent consulter le
-          contenu pour modération et sécurité. La plateforme n’est pas un espace
-          de stockage privé.
+          contenu pour modération et sécurité. Conservez des sauvegardes indépendantes de vos œuvres importantes.
         </p>
 
         <h2 className="ns-h2">5. Stockage</h2>
         <p className="ns-p">
           Les données sont stockées via des services d’hébergement standards.
-          Comme tout système bêta, une perte de données reste possible. Conservez
+          Aucun service en ligne ne peut garantir l’absence de perte de données. Conservez
           des sauvegardes personnelles.
         </p>
 
@@ -62,9 +61,7 @@ export default function PrivacyFrPage() {
 
         <h2 className="ns-h2">7. Suppression</h2>
         <p className="ns-p">
-          Vous pouvez demander la suppression de votre compte via l’email support
-          bêta indiqué dans votre invitation. Certaines décisions de canon
-          collaboratives peuvent rester pour préserver l’intégrité des histoires.
+          Vous pouvez demander la suppression de votre compte en écrivant à <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Les données du compte seront supprimées ou anonymisées après une demande valide, sous réserve des données dont la conservation est nécessaire. Certains éléments du canon collaboratif publié peuvent être conservés pour préserver l’intégrité des histoires. Consultez nos <a href="/data-deletion" lang="en">instructions de suppression des données (en anglais)</a>, notamment pour les données de connexion Facebook.
         </p>
 
         <h2 className="ns-h2">8. Sécurité</h2>
@@ -75,16 +72,14 @@ export default function PrivacyFrPage() {
 
         <h2 className="ns-h2">9. Modifications</h2>
         <p className="ns-p">
-          Cette politique peut évoluer pendant la bêta. La date de mise à jour
+          Cette politique peut être mise à jour à mesure que la plateforme évolue. La date de mise à jour
           sera modifiée en conséquence.
         </p>
 
         <h2 className="ns-h2">10. Contact</h2>
         <p className="ns-p">
-          Pour toute question, utilisez l’email support bêta indiqué dans votre
-          invitation.
+          Pour toute question relative à la confidentialité, contactez <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
-        <p className="ns-p"><a href="/fr/audience-intelligence/privacy">Pour plus d’informations sur notre service privé de rapports administratifs, consultez la notice de confidentialité Audience Intelligence.</a></p>
       </section>
 
 
