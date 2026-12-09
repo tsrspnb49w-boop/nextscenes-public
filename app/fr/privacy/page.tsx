@@ -84,6 +84,7 @@ export default function PrivacyFrPage() {
           Pour toute question, utilisez l’email support bêta indiqué dans votre
           invitation.
         </p>
+        <p className="ns-p"><a href="/fr/audience-intelligence/privacy">Pour plus d’informations sur notre service privé de rapports administratifs, consultez la notice de confidentialité Audience Intelligence.</a></p>
       </section>
 
 
