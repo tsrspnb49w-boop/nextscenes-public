@@ -18,6 +18,8 @@ export default function PrivacyFrPage() {
           <strong>Dernière mise à jour :</strong> 9 décembre 2026
         </p>
 
+        <p className="ns-p"><strong><a href="/fr/audience-intelligence/privacy" style={{ color:"#175b43",textDecoration:"underline" }}>Notice de confidentialité de NextScenes Audience Intelligence</a></strong></p>
+
         <h2 className="ns-h2">1. Présentation</h2>
         <p className="ns-p">
           NextScenes respecte la vie privée de ses utilisateurs. Nous collectons les informations nécessaires au fonctionnement et à la protection de la plateforme, comme indiqué ci-dessous.
@@ -78,7 +80,6 @@ export default function PrivacyFrPage() {
         <p className="ns-p">
           Pour toute question relative à la confidentialité, contactez <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
-        <p className="ns-p"><a href="/fr/audience-intelligence/privacy">Pour plus d’informations sur notre service privé de rapports administratifs, consultez la notice de confidentialité Audience Intelligence.</a></p>
       </section>
 
 
