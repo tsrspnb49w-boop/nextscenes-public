@@ -1,9 +1,9 @@
 // app/fr/terms/page.tsx
-// Build: 2026-02-beta-terms-fr-v1
+// Build: 2026-12-public-terms-fr-v2
 
 export const metadata = {
   title: "Conditions d’utilisation | NextScenes",
-  description: "Conditions d’utilisation bêta de la plateforme NextScenes.",
+  description: "Conditions d’utilisation de la plateforme NextScenes.",
 };
 
 export default function TermsFrPage() {
@@ -11,27 +11,21 @@ export default function TermsFrPage() {
     <main className="ns-page">
       <h1 className="ns-h1">Conditions d’Utilisation</h1>
 
-      <p className="ns-subtitle">Programme Bêta NextScenes</p>
+      <p className="ns-subtitle">Plateforme NextScenes</p>
 
       <section className="ns-section ns-paper" style={{ marginTop: 18 }}>
         <p className="ns-p">
-          <strong>Dernière mise à jour :</strong> Février 2026
+          <strong>Dernière mise à jour :</strong> 9 décembre 2026
         </p>
 
         <h2 className="ns-h2">1. Introduction</h2>
         <p className="ns-p">
-          NextScenes est une plateforme collaborative d’écriture actuellement en
-          phase bêta limitée. En accédant ou en utilisant la plateforme, vous
-          acceptez ces Conditions d’Utilisation. Cette version est
-          expérimentale. Les fonctionnalités peuvent évoluer ou être retirées
-          sans préavis.
+          NextScenes est une plateforme de lecture, d’écriture créative et de création collaborative. En accédant à la plateforme ou en l’utilisant, vous acceptez ces Conditions d’utilisation. Les fonctionnalités peuvent évoluer, être améliorées ou être retirées à mesure que la plateforme se développe.
         </p>
 
-        <h2 className="ns-h2">2. Statut bêta</h2>
+        <h2 className="ns-h2">2. Accès à la plateforme</h2>
         <p className="ns-p">
-          NextScenes n’est pas une version publique. L’accès peut être restreint,
-          suspendu ou modifié. Nous pouvons ajuster la structure, les modes
-          d’écriture et les permissions pendant la bêta.
+          Le site public est ouvert aux lecteurs et aux visiteurs. Certaines fonctionnalités de l’application nécessitent une inscription ou les autorisations appropriées. L’accès peut être restreint, suspendu ou modifié conformément aux présentes conditions. Nous pouvons adapter la structure, les modes d’écriture et les autorisations à mesure que la plateforme évolue.
         </p>
 
         <h2 className="ns-h2">3. Responsabilités de l’utilisateur</h2>
@@ -66,7 +60,7 @@ export default function TermsFrPage() {
 
         <h2 className="ns-h2">7. Disponibilité</h2>
         <p className="ns-p">
-          La plateforme bêta est fournie « telle quelle ». Nous ne garantissons
+          La plateforme est fournie « telle quelle ». Nous ne garantissons
           pas une disponibilité continue, une absence totale d’erreurs, ni une
           conservation permanente des données.
         </p>
@@ -79,14 +73,13 @@ export default function TermsFrPage() {
 
         <h2 className="ns-h2">9. Modifications</h2>
         <p className="ns-p">
-          Ces conditions peuvent évoluer pendant la bêta. Continuer à utiliser la
+          Ces conditions peuvent être mises à jour à mesure que la plateforme évolue. Continuer à utiliser la
           plateforme signifie accepter les mises à jour.
         </p>
 
         <h2 className="ns-h2">10. Contact</h2>
         <p className="ns-p">
-          Pour toute question, utilisez l’email support bêta indiqué dans votre
-          invitation.
+          Pour toute question relative aux présentes conditions, contactez <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
       </section>
 
