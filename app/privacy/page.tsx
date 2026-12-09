@@ -18,6 +18,8 @@ export default function PrivacyPage() {
           <strong>Last updated:</strong> 9 December 2026
         </p>
 
+        <p className="ns-p"><strong><a href="/audience-intelligence/privacy" style={{ color:"#175b43",textDecoration:"underline" }}>NextScenes Audience Intelligence Privacy Notice</a></strong></p>
+
         <h2 className="ns-h2">1. Overview</h2>
         <p className="ns-p">
           NextScenes respects user privacy. We collect information necessary to operate and protect the platform, as described below.
@@ -75,7 +77,6 @@ export default function PrivacyPage() {
         <p className="ns-p">
           For privacy-related questions, contact <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>.
         </p>
-        <p className="ns-p"><a href="/audience-intelligence/privacy">For information about our private administrative reporting service, see the Audience Intelligence Privacy Notice.</a></p>
       </section>
 
 
