@@ -21,15 +21,15 @@ const sections = [
   ],
   [
     "Processing, storage and sharing",
-    "Google Apps Script retrieves the reports using OAuth and sends them to the authorised administrator’s Google mailbox. Reports can be reviewed by the administrator and, with authorisation, analysed using ChatGPT through a connected Gmail account. External analysis must be limited to necessary reporting information and is subject to applicable Google data-use requirements. Search queries and page paths can occasionally contain identifying information; such information must not be disclosed unnecessarily or used to identify a visitor."
+    "Google Apps Script retrieves the reports using OAuth and sends them to the authorised administrator’s Google mailbox. A selected aggregate snapshot is also sent to the NextScenes server over an authenticated, encrypted connection for viewing in the admin console. This snapshot excludes raw reports, search queries, unapproved page paths, individual identifiers and Google tokens. Testing and production databases are separate. Reports can be reviewed by the administrator and, with authorisation, analysed using ChatGPT through a connected Gmail account. External analysis must be limited to necessary reporting information and is subject to applicable Google data-use requirements. Search queries and page paths can occasionally contain identifying information; such information must not be disclosed unnecessarily or used to identify a visitor."
   ],
   [
     "Retention and deletion",
-    "Reports are retained in the administrator’s mailbox for operational analysis and historical comparison. A fixed automated deletion period has not yet been implemented. The administrator can delete reports from the mailbox and manage or delete any copies held in other authorised services using their respective controls. Google’s own retention settings and policies apply to data held by Google."
+    "Reports are retained in the administrator’s mailbox for operational analysis and historical comparison. A fixed automated deletion period for email reports has not yet been implemented. Within NextScenes, each environment retains only the latest aggregate snapshot, replaced when a newer report arrives. It becomes inaccessible 21 days after the reporting week ends and is automatically expired by the database. The administrator can delete reports from the mailbox and manage or delete any copies held in other authorised services using their respective controls. Google’s own retention settings and policies apply to data held by Google."
   ],
   [
     "Security and revocation",
-    "The script uses Google OAuth rather than permanent private authentication keys. Access is intended for the authorised administrator. The administrator can stop scheduled reports by deleting the Apps Script trigger and revoke access in Google Account security settings. Revocation stops future authorised retrieval; it does not automatically erase previously generated reports."
+    "The script uses Google OAuth for access to Google data. Delivery to NextScenes uses a separate secret held in protected script and server settings, never included in reports. The console is restricted to authenticated administrators. Delivery can be disabled at the server and the secret revoked. Access is intended for the authorised administrator. The administrator can stop scheduled reports by deleting the Apps Script trigger and revoke access in Google Account security settings. Revocation stops future authorised retrieval; it does not automatically erase previously generated reports."
   ],
   [
     "Google data-use requirements",
