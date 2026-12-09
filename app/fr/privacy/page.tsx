@@ -59,7 +59,7 @@ export default function PrivacyFrPage() {
 
         <h2 className="ns-h2">7. Suppression</h2>
         <p className="ns-p">
-          Vous pouvez demander la suppression de votre compte en écrivant à <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Certains éléments du canon collaboratif publié peuvent être conservés pour préserver l’intégrité des histoires. Consultez nos <a href="/data-deletion" lang="en">instructions de suppression des données (en anglais)</a>, notamment pour les données de connexion Facebook.
+          Vous pouvez demander la suppression de votre compte en écrivant à <a href="mailto:support@nextscenes.org">support@nextscenes.org</a>. Les données du compte seront supprimées ou anonymisées après une demande valide, sous réserve des données dont la conservation est nécessaire. Certains éléments du canon collaboratif publié peuvent être conservés pour préserver l’intégrité des histoires. Consultez nos <a href="/data-deletion" lang="en">instructions de suppression des données (en anglais)</a>, notamment pour les données de connexion Facebook.
         </p>
 
         <h2 className="ns-h2">8. Sécurité</h2>
