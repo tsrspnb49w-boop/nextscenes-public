@@ -81,6 +81,7 @@ export default function PrivacyPage() {
           For privacy-related questions, contact the beta support email provided
           in your invitation.
         </p>
+        <p className="ns-p"><a href="/audience-intelligence/privacy">For information about our private administrative reporting service, see the Audience Intelligence Privacy Notice.</a></p>
       </section>
 
 
