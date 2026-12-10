@@ -5,7 +5,7 @@ export const QUEEN_AMINA_FIRST_READS = {
   title: "Queen Amina: Soldier on Horseback",
   author: "Kola King",
   available: "Chapter One",
-  cover: "/images/first-reads/queen-amina-front.jpg",
+  cover: "/images/first-reads/queen-amina-front-hd.webp",
 } as const;
 const STAGING_PUBLIC_ID = "6b015cd165e47e1c7a8b31f5";
 function isStagingPublicSite(): boolean {
