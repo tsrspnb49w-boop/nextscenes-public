@@ -142,6 +142,7 @@ export default function FirstReadsExploreCollection({ language }: { language: "e
               <LiteraryEvaluationPending language={language} storyId={queenAminaPublicStoryId()} />
               <div style={{display:"flex",alignItems:"center",flexWrap:"wrap",gap:13}}>
                 <a href={readingUrl} style={{...linkButton,color:"#fff",background:"#0b6246"}}>{t.readBook}</a>
+                <Link href={fr ? "/fr/first-reads/books/queen-amina" : "/first-reads/books/queen-amina"} style={textLink}>{fr ? "Découvrir le roman" : "Discover the novel"}</Link>
                 <Link href={collection} style={textLink}>{t.browseBooks}</Link>
               </div>
             </div>
