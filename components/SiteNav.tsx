@@ -279,7 +279,7 @@ export default function SiteNav() {
 
   // Public navigation is not an authorization boundary. The application
   // restores and validates its own session after navigation.
-  const appCtaText = isFR ? "Entrer dans l’App" : "Enter the App";
+  const appCtaText = isFR ? "Ouvrir l’App" : "Open App";
   const appCtaAria = isFR ? "Entrer dans l’application" : "Enter the application";
   const appCtaHref = `${APP_URL}/?lang=${isFR ? "fr" : "en"}`;
 
@@ -408,6 +408,9 @@ export default function SiteNav() {
             )}
           </div>
 
+          <a className="ns-navlink ns-public-join-link" href={`${APP_URL}/register?lang=${isFR ? "fr" : "en"}`} onClick={closeAllMenus}>
+            {isFR ? "Créer un compte" : "Create account"}
+          </a>
           <a
             href={appCtaHref}
             className="ns-btn ns-btn-ghost"
