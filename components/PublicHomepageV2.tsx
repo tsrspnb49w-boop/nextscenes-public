@@ -60,6 +60,9 @@ const copy = {
     lede: "Discover books, follow stories as they grow, or begin something entirely your own.",
     read: "Explore stories",
     write: "Start writing",
+    signupHint: "New here? Create a free account to write your story in Writer Studio.",
+    returning: "Already registered? Open the app",
+    writerInfo: "Discover the writing tools",
     confidence: "Free core participation · No tour required · Explore at your own pace",
     covers: "Stories in progress & published books",
     communityEyebrow: "COMMUNITY CONVERSATIONS",
@@ -106,8 +109,8 @@ const copy = {
     discoverReading: "Discover this book",
     discovery: "Explore more books",
     welcome: "Ready to explore? You're welcome already.",
-    welcomeText: "You can enter the app directly. Guides are here only if you want them.",
-    welcomeCTA: "Enter the Application",
+    welcomeText: "Create a free account as a reader or writer. Already registered? Open the app from the menu.",
+    welcomeCTA: "Create a free account",
     guideTitle: "Show the 20-second guide",
     guideText: "Discover stories in Reader View. Create a project in Project Hub. Write and organise scenes in Writer Studio. Learn more whenever you wish.",
   },
@@ -117,6 +120,9 @@ const copy = {
     lede: "Découvrez des livres, suivez des récits qui prennent forme ou commencez votre propre aventure.",
     read: "Explorer les histoires",
     write: "Commencer à écrire",
+    signupHint: "Vous débutez ? Créez un compte gratuit pour écrire votre histoire dans Writer Studio.",
+    returning: "Déjà inscrit ? Ouvrir l’application",
+    writerInfo: "Découvrir les outils d’écriture",
     confidence: "Participation de base gratuite · Aucun parcours imposé · Explorez à votre rythme",
     covers: "Récits en cours et livres publiés",
     communityEyebrow: "DISCUSSIONS DE LA COMMUNAUTÉ",
@@ -163,8 +169,8 @@ const copy = {
     discoverReading: "Découvrir ce livre",
     discovery: "Découvrir d’autres livres",
     welcome: "Prêt à découvrir ? Vous êtes déjà le bienvenu.",
-    welcomeText: "Entrez directement dans l’application. Les guides sont facultatifs.",
-    welcomeCTA: "Accéder à l’application",
+    welcomeText: "Créez un compte gratuit en tant que lecteur ou auteur. Déjà inscrit ? Ouvrez l’application depuis le menu.",
+    welcomeCTA: "Créer un compte gratuit",
     guideTitle: "Afficher le guide en 20 secondes",
     guideText: "Découvrez les récits en mode lecture. Créez un projet dans le Centre de projets. Écrivez et organisez vos scènes dans Writer Studio. Des explications restent disponibles à tout moment.",
   },
@@ -259,8 +265,9 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
             <p className={styles.heroLede}>{t.lede}</p>
             <div className={styles.heroActions}>
               <Link className={`${styles.button} ${styles.gold}`} href={storiesHref}>{t.read} →</Link>
-              <a className={`${styles.button} ${styles.outline}`} href={`${appUrl}/?lang=${language}`}>{t.write} →</a>
+              <a className={`${styles.button} ${styles.green}`} href={`${appUrl}/register?lang=${language}&intent=writer`}>{t.write} →</a>
             </div>
+            <p className={styles.signupHint}>{t.signupHint} <a className={styles.textLink} href={`${appUrl}/?lang=${language}`}>{t.returning}</a></p>
             <p className={styles.confidence}>✓ {t.confidence}</p>
             <div className={styles.heroHelpLinks}>
               <Link className={styles.textLink} href={language === "fr" ? "/fr/help" : "/help"}>{t.helpCta} →</Link>
@@ -539,6 +546,10 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
             <p className={styles.journeyLine}>{t.journeyLine}</p>
             <p>{t.journeyParagraph}</p>
             <strong>{t.journeyClosing}</strong>
+            <div className={styles.writerActions}>
+              <a className={`${styles.button} ${styles.green}`} href={`${appUrl}/register?lang=${language}&intent=writer`}>{t.write} →</a>
+              <Link className={styles.textLink} href={language === "fr" ? "/fr/auteurs" : "/writers"}>{t.writerInfo} →</Link>
+            </div>
             <p>
               {language === "fr" ? "Votre manuscrit est terminé ? " : "Have a completed manuscript? "}
               <Link className={styles.textLink} style={{ color: "#93620c", whiteSpace: "normal" }} href={language === "fr" ? "/fr/services-edition" : "/publishing-services"}>
@@ -591,7 +602,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <h2>{t.welcome}</h2><p>{t.welcomeText}</p>
               <details><summary>{t.guideTitle}</summary><p>{t.guideText}</p></details>
             </div>
-            <a className={`${styles.button} ${styles.green}`} href={appUrl}>{t.welcomeCTA} →</a>
+            <a className={`${styles.button} ${styles.green}`} href={`${appUrl}/register?lang=${language}`}>{t.welcomeCTA} →</a>
           </div>
         </div>
       </section>

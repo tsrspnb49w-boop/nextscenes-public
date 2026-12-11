@@ -319,3 +319,9 @@
 .firstReadsCoverAnchor{position:relative;justify-self:center;width:135px;line-height:0}
 @media(max-width:900px){.firstReadsCoverAnchor{width:110px}}
 @media(max-width:500px){.firstReadsCoverAnchor{width:86px}}
+
+/* Visitor-to-writer conversion: responsive and keyboard-accessible actions. */
+.signupHint{font-size:14px;line-height:1.5;margin:13px 0;color:#34564c;max-width:530px}
+.signupHint a{display:inline-block;white-space:normal}
+.writerActions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.writerActions .button{white-space:normal;text-align:center}
