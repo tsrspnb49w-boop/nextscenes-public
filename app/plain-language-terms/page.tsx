@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Plain-Language Terms Additions | NextScenes",
   description: "Plain-language NextScenes Terms additions for ownership, Canon, proposals, manuscript generation, and contribution records.",
-};
+  path: "/plain-language-terms",
+  locale: "en",
+  languages: { en: "/plain-language-terms", fr: "/fr/conditions-simples" },
+});
 
 const title = "NextScenes Plain-Language Terms Additions";
 const subtitle = "English Draft";

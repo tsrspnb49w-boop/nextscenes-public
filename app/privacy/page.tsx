@@ -1,10 +1,14 @@
+import { buildMetadata } from "@/app/seo";
 // app/privacy/page.tsx
 // Build: 2026-12-public-privacy-v2
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Privacy Policy | NextScenes",
   description: "Privacy Policy for the NextScenes platform.",
-};
+  path: "/privacy",
+  locale: "en",
+  languages: { en: "/privacy", fr: "/fr/privacy" },
+});
 
 export default function PrivacyPage() {
   return (

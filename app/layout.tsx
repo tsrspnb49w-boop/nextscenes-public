@@ -7,17 +7,16 @@ import "./globals.css";
 import type { ReactNode } from "react";
 import SiteNav from "../components/SiteNav";
 import SiteFooter from "../components/SiteFooter";
-import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE, buildMetadata } from "@/app/seo";
+import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE, SITE_NAME, SITE_URL } from "@/app/seo";
+import type { Metadata } from "next";
 
-export const metadata = buildMetadata({
+// Shared defaults only. Route-specific canonicals and language alternates belong to pages.
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: DEFAULT_SEO_TITLE,
   description: DEFAULT_SEO_DESCRIPTION,
-  path: "/",
-  languages: {
-    en: "/",
-    fr: "/fr",
-  },
-});
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

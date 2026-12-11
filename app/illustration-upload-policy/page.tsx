@@ -1,8 +1,12 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Illustration and Upload Policy | NextScenes",
   description:
     "NextScenes Illustration and Upload Policy explaining artwork, scene illustrations, children’s drawings, image rights, consent, moderation, and public display.",
-};
+  path: "/illustration-upload-policy",
+  locale: "en",
+  languages: { en: "/illustration-upload-policy", fr: "/fr/politique-illustrations-televersements" },
+});
 
 const title = "Illustration and Upload Policy";
 const subtitle =
