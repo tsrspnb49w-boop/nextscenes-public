@@ -1,11 +1,14 @@
+import { buildMetadata } from "@/app/seo";
 // app/data-deletion/page.tsx
 // Build: 2026-06-facebook-data-deletion-v1
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "User Data Deletion | NextScenes",
   description:
     "Instructions for requesting deletion of NextScenes account data connected to Facebook Login.",
-};
+  path: "/data-deletion",
+  locale: "en",
+});
 
 export default function DataDeletionPage() {
   return (

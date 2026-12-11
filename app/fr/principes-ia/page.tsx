@@ -1,10 +1,14 @@
+import { buildMetadata } from "@/app/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "NextScenes et l’intelligence artificielle | NextScenes",
   description:
     "NextScenes utilise l’intelligence artificielle pour soutenir la créativité humaine, tout en gardant le jugement et la responsabilité de l’auteur au centre.",
-};
+  path: "/fr/principes-ia",
+  locale: "fr",
+  languages: { en: "/ai-principles", fr: "/fr/principes-ia" },
+});
 
 export default function FrAiPrinciplesPage() {
   return (

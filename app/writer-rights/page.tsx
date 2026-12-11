@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Writer Rights Policy | NextScenes",
   description: "NextScenes Writer Rights Policy explaining author ownership, Canon control, manuscript generation, and contribution records.",
-};
+  path: "/writer-rights",
+  locale: "en",
+  languages: { en: "/writer-rights", fr: "/fr/droits-des-auteurs" },
+});
 
 const title = "NextScenes Writer Rights Policy";
 const subtitle = "English Draft \u2013 compiled plain-language version";

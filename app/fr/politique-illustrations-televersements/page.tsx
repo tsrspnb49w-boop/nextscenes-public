@@ -1,8 +1,12 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Politique relative aux illustrations et aux téléversements | NextScenes",
   description:
     "Politique NextScenes relative aux illustrations, aux dessins d’enfants, aux droits sur les images, au consentement, à la modération et à l’affichage public.",
-};
+  path: "/fr/politique-illustrations-televersements",
+  locale: "fr",
+  languages: { en: "/illustration-upload-policy", fr: "/fr/politique-illustrations-televersements" },
+});
 
 const title = "Politique relative aux illustrations et aux téléversements";
 const subtitle =

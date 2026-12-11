@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Ajouts aux conditions en langage clair | NextScenes",
   description: "Ajouts NextScenes en langage clair concernant la propriété, le Canon, les propositions, la génération de manuscrit et les registres de contribution.",
-};
+  path: "/fr/conditions-simples",
+  locale: "fr",
+  languages: { en: "/plain-language-terms", fr: "/fr/conditions-simples" },
+});
 
 const title = "Ajouts aux conditions en langage clair de NextScenes";
 const subtitle = "Version française";

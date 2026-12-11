@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Politique des contributeurs | NextScenes",
   description: "Politique NextScenes des contributeurs expliquant les propositions, les contributions acceptées, les registres de contribution, le crédit et le partage futur des bénéfices.",
-};
+  path: "/fr/politique-contributeurs",
+  locale: "fr",
+  languages: { en: "/contributor-policy", fr: "/fr/politique-contributeurs" },
+});
 
 const title = "Politique des contributeurs de NextScenes";
 const subtitle = "Version française";
