@@ -68,7 +68,7 @@ export default function WritersPage() {
           </p>
 
           <div className="ns-writers-actions">
-            <a href={`${APP_URL}/storylines`} className="ns-btn ns-btn-primary">
+            <a href={`${APP_URL}/register?lang=en&intent=writer`} className="ns-btn ns-btn-primary">
               Start Writing
             </a>
             <Link href="/how-it-works" className="ns-btn ns-btn-ghost">
@@ -274,8 +274,8 @@ export default function WritersPage() {
           This is imagination with responsibility.
         </p>
         <div className="ns-writers-actions centered">
-          <a href={`${APP_URL}/storylines`} className="ns-btn ns-btn-primary">
-            Enter the App
+          <a href={`${APP_URL}/register?lang=en&intent=writer`} className="ns-btn ns-btn-primary">
+            Create a Free Writer Account
           </a>
           <Link href="/fr/auteurs" className="ns-btn ns-btn-ghost">
             Lire en français

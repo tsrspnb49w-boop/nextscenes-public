@@ -70,7 +70,7 @@ export default function AuteursPage() {
           </p>
 
           <div className="ns-writers-actions">
-            <a href={`${APP_URL}/storylines`} className="ns-btn ns-btn-primary">
+            <a href={`${APP_URL}/register?lang=fr&intent=writer`} className="ns-btn ns-btn-primary">
               Commencer à écrire
             </a>
             <Link href="/fr/how-it-works" className="ns-btn ns-btn-ghost">
@@ -285,8 +285,8 @@ export default function AuteursPage() {
           conscience. C’est l’imagination avec responsabilité.
         </p>
         <div className="ns-writers-actions centered">
-          <a href={`${APP_URL}/storylines`} className="ns-btn ns-btn-primary">
-            Entrer dans l’App
+          <a href={`${APP_URL}/register?lang=fr&intent=writer`} className="ns-btn ns-btn-primary">
+            Créer un compte auteur gratuit
           </a>
           <Link href="/writers" className="ns-btn ns-btn-ghost">
             Read in English

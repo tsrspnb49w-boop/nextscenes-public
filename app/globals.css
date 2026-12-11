@@ -7974,3 +7974,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
     overflow-y: auto !important;
   }
 }
+
+/* Public registration action: keep existing app entrance and mobile wrapping. */
+.ns-topbar .ns-public-join-link{white-space:nowrap;font-weight:700;color:#126340!important;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:761px) and (max-width:1100px){.ns-topbar .ns-topbar-inner{flex-wrap:wrap!important;justify-content:center!important}.ns-topbar .ns-topbar-right{flex-wrap:wrap!important;justify-content:center!important}.ns-topbar .ns-links{flex-wrap:wrap!important}}
+@media (max-width:760px){.ns-topbar .ns-public-join-link{white-space:normal;text-align:center}}
