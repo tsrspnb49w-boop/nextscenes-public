@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Contributor Policy | NextScenes",
   description: "NextScenes Contributor Policy explaining proposals, accepted contributions, contributor records, credit, and future benefit-sharing.",
-};
+  path: "/contributor-policy",
+  locale: "en",
+  languages: { en: "/contributor-policy", fr: "/fr/politique-contributeurs" },
+});
 
 const title = "NextScenes Contributor Policy";
 const subtitle = "English Draft";

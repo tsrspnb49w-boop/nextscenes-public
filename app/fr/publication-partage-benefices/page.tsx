@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Principes de publication et de partage des bénéfices | NextScenes",
   description: "Principes NextScenes concernant la publication, l’utilisation commerciale, les registres de contributions acceptées dans le Canon et le partage futur des bénéfices.",
-};
+  path: "/fr/publication-partage-benefices",
+  locale: "fr",
+  languages: { en: "/publication-benefit-sharing", fr: "/fr/publication-partage-benefices" },
+});
 
 const title = "Principes de publication et de partage des bénéfices de NextScenes";
 const subtitle = "Version française";

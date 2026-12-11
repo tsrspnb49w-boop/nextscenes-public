@@ -1,10 +1,14 @@
+import { buildMetadata } from "@/app/seo";
 // app/fr/terms/page.tsx
 // Build: 2026-12-public-terms-fr-v2
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Conditions d’utilisation | NextScenes",
   description: "Conditions d’utilisation de la plateforme NextScenes.",
-};
+  path: "/fr/terms",
+  locale: "fr",
+  languages: { en: "/terms", fr: "/fr/terms" },
+});
 
 export default function TermsFrPage() {
   return (

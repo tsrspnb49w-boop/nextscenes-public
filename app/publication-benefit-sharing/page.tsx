@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Publication and Benefit-Sharing Principles | NextScenes",
   description: "NextScenes principles for publication, commercial use, accepted Canon contribution records, and future benefit-sharing.",
-};
+  path: "/publication-benefit-sharing",
+  locale: "en",
+  languages: { en: "/publication-benefit-sharing", fr: "/fr/publication-partage-benefices" },
+});
 
 const title = "NextScenes Publication and Benefit-Sharing Principles";
 const subtitle = "English Draft";

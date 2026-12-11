@@ -1,10 +1,14 @@
+import { buildMetadata } from "@/app/seo";
 import Link from "next/link";
 
-export const metadata = {
+export const metadata = buildMetadata({
   title: "Founding Writers Pilot | NextScenes",
   description:
     "NextScenes is inviting serious writers with original stories to help bring the platform to life.",
-};
+  path: "/founding-writers-pilot",
+  locale: "en",
+  languages: { en: "/founding-writers-pilot", fr: "/fr/pilote-auteurs-fondateurs" },
+});
 
 const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "https://app.nextscenes.org").replace(/\/+$/, "");
 

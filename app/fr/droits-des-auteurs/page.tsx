@@ -1,7 +1,11 @@
-export const metadata = {
+import { buildMetadata } from "@/app/seo";
+export const metadata = buildMetadata({
   title: "Politique des droits des auteurs | NextScenes",
   description: "Politique NextScenes des droits des auteurs expliquant la propriété de l’auteur, le contrôle du Canon, la génération de manuscrit et les registres de contribution.",
-};
+  path: "/fr/droits-des-auteurs",
+  locale: "fr",
+  languages: { en: "/writer-rights", fr: "/fr/droits-des-auteurs" },
+});
 
 const title = "Politique des droits des auteurs de NextScenes";
 const subtitle = "Version française – traduction complète du projet en langage clair";
