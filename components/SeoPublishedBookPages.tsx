@@ -1,6 +1,7 @@
 import Image from "next/image";
 import APlaceInTheSunBookPage from "./APlaceInTheSunBookPage";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import { absoluteUrl } from "@/app/seo";
 import {
   publicPublishedBooks,
@@ -44,6 +45,7 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
           </article>
         ))}
       </div>
+      <LiteraryDiscoveryLinks locale={locale} current="catalogue" />
       <p className="ns-p">
         {fr ? "Vous écrivez également ? " : "Writing a book of your own? "}
         <Link href={fr ? "/fr/auteurs" : "/writers"}>
@@ -146,6 +148,7 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
           </p>
         </div>
       </div>
+      <LiteraryDiscoveryLinks locale={book.language} current={book.id.replace(/-(en|fr)$/, "")} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import FirstReadsNewReleaseIcon from "./FirstReadsNewReleaseIcon";
 import Image from "next/image";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import { QUEEN_AMINA_FIRST_READS, queenAminaPublicReadingUrl, queenAminaPublicStoryId } from "@/app/lib/firstReadsApprovedBooks";
 import type { CSSProperties } from "react";
 
@@ -185,6 +186,7 @@ export default function FirstReadsExploreCollection({ language }: { language: "e
           </div>
         </section>
       </section>
+      <LiteraryDiscoveryLinks locale={language} current="first-reads" />
     </main>
   );
 }
