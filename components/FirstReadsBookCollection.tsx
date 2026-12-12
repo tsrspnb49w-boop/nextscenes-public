@@ -1,3 +1,5 @@
+import { LiteraryJsonLd } from "@/components/LiteraryJsonLd";
+import { firstReadsCatalogueGraph } from "@/app/lib/literaryStructuredData";
 import LiteraryEvaluationPending from "./LiteraryEvaluationPending";
 import FirstReadsNewReleaseIcon from "./FirstReadsNewReleaseIcon";
 import Image from "next/image";
@@ -42,6 +44,7 @@ export default function FirstReadsBookCollection({ language }: { language: "en" 
 
   return (
     <main className={styles.main} data-first-reads-collection="true">
+      <LiteraryJsonLd data={firstReadsCatalogueGraph(language)} />
       <section className={styles.shell}>
         <p className={styles.eyebrow}>{text.eyebrow}</p>
         <h1>{text.title}</h1>

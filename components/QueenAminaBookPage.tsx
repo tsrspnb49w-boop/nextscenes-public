@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
-import { absoluteUrl, buildMetadata } from "@/app/seo";
+import { buildMetadata } from "@/app/seo";
+import { LiteraryJsonLd } from "@/components/LiteraryJsonLd";
+import { queenAminaGraph } from "@/app/lib/literaryStructuredData";
 import { QUEEN_AMINA_FIRST_READS, queenAminaPublicReadingUrl } from "@/app/lib/firstReadsApprovedBooks";
 import styles from "./QueenAminaBookPage.module.css";
 
@@ -73,16 +75,10 @@ export default function QueenAminaBookPage({ language }: { language: Language })
   const fr = language === "fr";
   const readHref = queenAminaPublicReadingUrl();
   const collectionHref = fr ? "/fr/first-reads/books" : "/first-reads/books";
-  const schema = {
-    "@context": "https://schema.org", "@type": "Book",
-    "@id": absoluteUrl(paths.en + "#book"),
-    name: book.title, author: { "@type": "Person", name: book.author },
-    url: absoluteUrl(paths.en), image: absoluteUrl(book.cover), genre: "Historical fiction",
-    inLanguage: "en", description: copy.en.description
-  };
+  const schema = queenAminaGraph(language, copy.en.introduction, t.introduction);
   return (
     <main className={styles.page} lang={language} data-queen-amina-landing="true">
-      {!isStaging() && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
+      {!isStaging() && <LiteraryJsonLd data={schema} />}
       <nav className={styles.crumb}><Link href={collectionHref}>{t.back}</Link><span aria-hidden="true"> / </span><span>{book.title}</span></nav>
       <section className={styles.hero} aria-labelledby="queen-amina-title">
         <div className={styles.coverWrap}>

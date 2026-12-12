@@ -2,7 +2,8 @@ import Image from "next/image";
 import APlaceInTheSunBookPage from "./APlaceInTheSunBookPage";
 import Link from "next/link";
 import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
-import { absoluteUrl } from "@/app/seo";
+import { LiteraryJsonLd } from "@/components/LiteraryJsonLd";
+import { publishedBookGraph, publishedCatalogueGraph } from "@/app/lib/literaryStructuredData";
 import {
   publicPublishedBooks,
   type PublicBook,
@@ -15,6 +16,7 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
   const books = publicPublishedBooks[locale];
   return (
     <div className="ns-page ns-compact" lang={locale}>
+      <LiteraryJsonLd data={publishedCatalogueGraph(locale)} />
       <h1 className="ns-h1" style={{ fontSize: "clamp(25px, 3vw, 30px)" }}>{fr ? "Livres publiés" : "Published books"}</h1>
       <p className="ns-p">
         {fr
@@ -60,35 +62,18 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
 
 export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
   const fr = book.language === "fr";
-  const bookData = {
-    "@context": "https://schema.org",
-    "@type": "Book",
-    "@id": absoluteUrl(book.href + "#book"),
-    name: book.title,
-    url: absoluteUrl(book.href),
-    author: { "@type": "Person", name: book.author },
-    image: absoluteUrl(book.cover),
-    description: book.summary,
-    inLanguage: book.bookLanguage || book.language,
-    isbn: book.isbn || undefined,
-  };
+  const bookData = publishedBookGraph(book);
   if (book.id.startsWith("a-place-in-the-sun")) {
     return (
       <>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(bookData).replace(/</g, "\\u003c") }}
-        />
+        <LiteraryJsonLd data={bookData} />
         <APlaceInTheSunBookPage book={book} />
       </>
     );
   }
   return (
     <div className="ns-page ns-compact" lang={book.language}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(bookData).replace(/</g, "\\u003c") }}
-      />
+      <LiteraryJsonLd data={bookData} />
       <p className="ns-p"><Link href={fr ? "/fr/books" : "/books"}>{fr ? "Livres publiés" : "Published books"}</Link></p>
       <h1 className="ns-h1" style={{ fontSize: "clamp(25px, 3vw, 30px)" }}>{book.title}</h1>
       <div className="ns-grid-3">

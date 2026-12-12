@@ -1,3 +1,5 @@
+import { LiteraryJsonLd } from "@/components/LiteraryJsonLd";
+import { homepageGraph } from "@/app/lib/literaryStructuredData";
 import PublicHomepageV2 from "@/components/PublicHomepageV2";
 import { getPublishedEditorialSpotlight } from "@/app/lib/publicEditorialSpotlight";
 import Image from "next/image";
@@ -481,6 +483,8 @@ export default async function HomePage() {
   const featuredReading = homepageData.featuredReading;
 
   return (
+    <>
+    <LiteraryJsonLd data={homepageGraph("en")} />
     <PublicHomepageV2
       language="en"
       stories={homepageFeaturedStories}
@@ -490,6 +494,7 @@ export default async function HomePage() {
       spotlight={spotlight}
       storiesHref={`${APP_URL.replace(/\/+$/, "")}/storylines`}
     />
+    </>
   );
 }
 
