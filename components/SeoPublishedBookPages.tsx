@@ -40,6 +40,7 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
               <Image src={book.cover} alt={book.title + " book cover"} width={180} height={book.id === "ugo-dog-en" ? 180 : 250} sizes="145px" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} style={{ width: 145, height: 202, objectFit: book.id === "ugo-dog-en" ? "contain" : "cover" }} />
             </Link>
             <h2 className="ns-h3"><Link href={book.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{book.title}</Link></h2>
+            {book.readingGuide && <p className="ns-p" style={{ fontSize: 13, fontWeight: 650, color: "#386c51" }}>{book.readingGuide.category}</p>}
             <p className="ns-p">{book.summary}</p>
             <p className="ns-p">{fr ? "Auteur : " : "Author: "}{book.author} · {fr ? "Langue : " : "Language: "}{(book.bookLanguage || book.language) === "fr" ? (fr ? "français" : "French") : (fr ? "anglais" : "English")}</p>
             <Link href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
@@ -149,6 +150,16 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
           </p>
         </div>
       </div>
+      {book.readingGuide && (
+        <section aria-labelledby="reading-guide-title" className="ns-card" style={{ maxWidth: 900, margin: "24px auto", padding: 20, boxSizing: "border-box" }}>
+          <h2 id="reading-guide-title" className="ns-h2" style={{ fontSize: 20, marginTop: 0 }}>{fr ? "Pistes de lecture et de réflexion" : "Reading and discussion guide"}</h2>
+          <p className="ns-p">{book.readingGuide.introduction}</p>
+          <h3 className="ns-h3">{fr ? "Questions pour échanger" : "Questions for discussion"}</h3>
+          <ul className="ns-list">
+            {book.readingGuide.questions.map(question => <li key={question}>{question}</li>)}
+          </ul>
+        </section>
+      )}
       <LiteraryDiscoveryLinks locale={book.language} current={book.id.replace(/-(en|fr)$/, "")} />
     </div>
   );
