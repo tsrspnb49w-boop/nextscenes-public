@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import type { PublicBook } from "@/app/lib/seoPublishedBooks";
 import styles from "./DidieBookPage.module.css";
 
@@ -192,6 +193,7 @@ export default function APlaceInTheSunBookPage({ book }: { book: PublicBook }) {
           <p className={styles.returnLink}><Link href={catalogue}>{t.catalogue}</Link></p>
         </div>
       </section>
+      <LiteraryDiscoveryLinks locale={book.language} current="a-place-in-the-sun" />
     </div>
   );
 }

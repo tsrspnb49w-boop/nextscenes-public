@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import { absoluteUrl, buildMetadata } from "@/app/seo";
 import { QUEEN_AMINA_FIRST_READS, queenAminaPublicReadingUrl } from "@/app/lib/firstReadsApprovedBooks";
 import styles from "./QueenAminaBookPage.module.css";
@@ -103,6 +104,7 @@ export default function QueenAminaBookPage({ language }: { language: Language })
       <section className={styles.section}><h2>{t.authorHeading}</h2><p>{t.author}</p><Link href={fr ? "/fr/books" : "/books"}>{t.catalogue}</Link></section>
       <section className={styles.section}><h2>{t.policyHeading}</h2><p>{t.policy}</p><Link href={fr ? "/fr/first-reads/explore" : "/first-reads/explore"}>{t.collection}</Link></section>
       <section className={styles.final}><h2>{t.final}</h2><a className={styles.primary} href={readHref}>{t.action} <span aria-hidden="true">→</span></a></section>
+      <LiteraryDiscoveryLinks locale={language} current="queen-amina" />
     </main>
   );
 }

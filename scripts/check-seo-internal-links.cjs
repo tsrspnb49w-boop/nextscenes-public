@@ -1,0 +1,63 @@
+// SEO-002: evaluate the actual curated link selector using the existing TypeScript dependency.
+const fs = require("node:fs");
+const path = require("node:path");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const ts = require("typescript");
+const root = path.resolve(__dirname, "..");
+const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
+function load(rel, imports = {}) {
+  const code = ts.transpileModule(read(rel), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX } }).outputText;
+  const exports = {};
+  vm.runInNewContext(code, { exports, require: name => {
+    if (name in imports) return imports[name];
+    throw new Error("Unexpected import: " + name);
+  } }, { filename: rel });
+  return exports;
+}
+const catalogue = load("app/lib/seoPublishedBooks.ts");
+const { getLiteraryLinks, getLiteraryWriterHref } = load("components/LiteraryDiscoveryLinks.tsx", {
+  "next/link": {}, "next/image": {}, "react/jsx-runtime": {}, "@/app/lib/seoPublishedBooks": catalogue,
+});
+let pages = 0, links = 0;
+for (const locale of ["en", "fr"]) {
+  const prefix = locale === "fr" ? "/fr" : "";
+  const books = catalogue.publicPublishedBooks[locale];
+  const routes = new Set([...books.map(book => book.href), prefix + "/books/didie", prefix + "/books", prefix + "/first-reads/explore", prefix + "/first-reads/books/queen-amina"]);
+  const sources = [...books.map(book => [book.id.replace(/-(en|fr)$/, ""), book.href]), ["didie", prefix + "/books/didie"], ["queen-amina", prefix + "/first-reads/books/queen-amina"], ["catalogue", prefix + "/books"], ["first-reads", prefix + "/first-reads/explore"]];
+  for (const [id, source] of sources) {
+    const found = getLiteraryLinks(locale, id);
+    assert(found.length >= 2, "Missing related links for " + source);
+    const expectedWriter = ["catalogue", "first-reads"].includes(id) ? null : (locale === "fr" ? "/fr/auteurs" : "/writers");
+    assert.equal(getLiteraryWriterHref(locale, id), expectedWriter, "Invalid writing invitation: " + source);
+    if (expectedWriter) assert(fs.existsSync(path.join(root, "app", expectedWriter, "page.tsx")), "Missing writer destination: " + expectedWriter);
+    const seen = new Set();
+    for (const link of found) {
+      assert(routes.has(link.href), "Unexpected or cross-language target: " + link.href);
+      assert.notEqual(link.href, source, "Self link: " + source);
+      assert(!seen.has(link.href), "Duplicate target: " + link.href);
+      assert(link.title && link.note, "Descriptive title and note required");
+      if (link.cover) {
+        assert(link.cover.startsWith("/images/"), "Cover must be a local approved asset");
+        assert(fs.existsSync(path.join(root, "public", link.cover)), "Missing cover: " + link.cover);
+      }
+      seen.add(link.href);
+      links++;
+    }
+    if (id.startsWith("ugo-")) for (const peer of books.filter(book => book.id.startsWith("ugo-") && book.href !== source)) assert(seen.has(peer.href), "Missing Ugo peer");
+    if (id === "a-place-in-the-sun" || id === "didie" || id === "catalogue") assert(seen.has(prefix + "/first-reads/books/queen-amina"), "Missing Queen Amina bridge");
+    if (id === "queen-amina") assert(seen.has(prefix + "/books/a-place-in-the-sun"), "Missing same-author bridge");
+    pages++;
+  }
+}
+for (const [file, marker] of [
+  ["components/SeoPublishedBookPages.tsx", 'current="catalogue"'],
+  ["components/SeoPublishedBookPages.tsx", "current={book.id.replace"],
+  ["components/DidieBookPage.tsx", 'current="didie"'],
+  ["components/APlaceInTheSunBookPage.tsx", 'current="a-place-in-the-sun"'],
+  ["components/QueenAminaBookPage.tsx", 'current="queen-amina"'],
+  ["components/FirstReadsExploreCollection.tsx", 'current="first-reads"'],
+]) assert(read(file).includes(marker), "Missing rendered section: " + file);
+assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={link.href}"), "Links must be crawlable anchors");
+assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={writerHref}"), "Writing invitation must be a crawlable anchor");
+console.log("SEO-002 literary links guard passed: " + pages + " page contexts, " + links + " contextual links.");

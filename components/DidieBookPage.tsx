@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import styles from "./DidieBookPage.module.css";
 
 type Language = "en" | "fr";
@@ -182,6 +183,7 @@ export default function DidieBookPage({ language }: { language: Language }) {
         </div>
         <div className={styles.returnLink}><Link href={isFrench ? "/fr" : "/"}>← {t.returnHome}</Link></div>
       </section>
+      <LiteraryDiscoveryLinks locale={language} current="didie" />
     </div>
   );
 }

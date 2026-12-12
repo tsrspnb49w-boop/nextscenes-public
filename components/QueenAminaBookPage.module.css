@@ -6,7 +6,7 @@
 .cover{display:block;width:100%;max-width:300px;height:auto;border-radius:5px;box-shadow:8px 16px 35px #102d2630}
 .copy{min-width:0}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.1em;color:#35674f}
-.hero h1{font:600 clamp(24px,3.4vw,42px)/1.1 Georgia,serif;color:#124a36;margin:10px 0 12px;overflow-wrap:break-word}
+.hero h1{font:600 clamp(23px,2.8vw,34px)/1.1 Georgia,serif;color:#124a36;margin:10px 0 12px;overflow-wrap:break-word}
 .author{font-weight:700}
 .hook{font:600 clamp(17px,2vw,22px)/1.35 Georgia,serif;color:#3b5944}
 .page p{line-height:1.7}
@@ -15,7 +15,7 @@
 .page a:focus-visible{outline:3px solid #b69248;outline-offset:4px}
 .note{font-size:13px;color:#52695e}
 .section{max-width:790px;margin:0 auto;padding:32px 10px;border-bottom:1px solid #dce8df}
-.section h2,.question h2,.final h2{font:600 clamp(18px,2.2vw,24px)/1.2 Georgia,serif;margin:0 0 13px;color:#124a36}
+.section h2,.question h2,.final h2{font:600 clamp(18px,1.9vw,21px)/1.2 Georgia,serif;margin:0 0 13px;color:#124a36}
 .question{max-width:790px;margin:24px auto 0;padding:25px;border-radius:14px;background:#eef4ee;box-sizing:border-box}
 .question p{font:500 clamp(17px,2.2vw,22px)/1.5 Georgia,serif;margin:0}
 .final{text-align:center;padding:35px 10px 10px}
