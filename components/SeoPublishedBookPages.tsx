@@ -1,6 +1,7 @@
 import Image from "next/image";
 import APlaceInTheSunBookPage from "./APlaceInTheSunBookPage";
 import Link from "next/link";
+import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
 import { absoluteUrl } from "@/app/seo";
 import {
   publicPublishedBooks,
@@ -14,18 +15,19 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
   const books = publicPublishedBooks[locale];
   return (
     <div className="ns-page ns-compact" lang={locale}>
-      <h1 className="ns-h1">{fr ? "Livres publiés" : "Published books"}</h1>
+      <h1 className="ns-h1" style={{ fontSize: "clamp(25px, 3vw, 30px)" }}>{fr ? "Livres publiés" : "Published books"}</h1>
       <p className="ns-p">
         {fr
           ? "Découvrez des romans, des histoires pour enfants et des réflexions sur la vie, notamment des œuvres de Goddy Oguzie et de Kola King. La langue de chaque livre est clairement indiquée."
           : "Discover novels, children's stories and reflections on life, including works by Goddy Oguzie and Kola King. The language of each book is clearly identified."}
       </p>
+      <p className="ns-p"><Link href="#children-books" style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>{fr ? "Découvrir les livres jeunesse de la série Ugo" : "Explore the Ugo children’s books"} →</Link></p>
       <div className="ns-grid-3">
         <article className="ns-card">
           <Link href={didieHref} aria-label={fr ? "Découvrir The Story of Didie" : "Discover The Story of Didie"}>
             <Image src="/images/books/didie/approved-front.webp" alt="The Story of Didie book cover" width={180} height={270} sizes="145px" priority style={{ width: 145, height: 218, objectFit: "cover" }} />
           </Link>
-          <h2 className="ns-h3">The Story of Didie</h2>
+          <h2 className="ns-h3"><Link href={didieHref} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>The Story of Didie</Link></h2>
           <p className="ns-p">{fr
             ? "Roman historique sur l’amour, la tradition et la justice dans le Nigeria du début du XXe siècle. Édition publiée en anglais uniquement."
             : "An English-language historical novel about love, tradition and justice in early twentieth-century Nigeria."}</p>
@@ -33,17 +35,18 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
           <Link href={didieHref}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
         </article>
         {books.map((book, index) => (
-          <article key={book.id} className="ns-card">
+          <article key={book.id} id={book.id.startsWith("ugo-butterfly-") ? "children-books" : undefined} style={book.id.startsWith("ugo-butterfly-") ? { scrollMarginTop: 150 } : undefined} className="ns-card">
             <Link href={book.href} aria-label={(fr ? "Découvrir " : "Discover ") + book.title}>
               <Image src={book.cover} alt={book.title + " book cover"} width={180} height={book.id === "ugo-dog-en" ? 180 : 250} sizes="145px" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} style={{ width: 145, height: 202, objectFit: book.id === "ugo-dog-en" ? "contain" : "cover" }} />
             </Link>
-            <h2 className="ns-h3">{book.title}</h2>
+            <h2 className="ns-h3"><Link href={book.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{book.title}</Link></h2>
             <p className="ns-p">{book.summary}</p>
             <p className="ns-p">{fr ? "Auteur : " : "Author: "}{book.author} · {fr ? "Langue : " : "Language: "}{(book.bookLanguage || book.language) === "fr" ? (fr ? "français" : "French") : (fr ? "anglais" : "English")}</p>
             <Link href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
           </article>
         ))}
       </div>
+      <LiteraryDiscoveryLinks locale={locale} current="catalogue" />
       <p className="ns-p">
         {fr ? "Vous écrivez également ? " : "Writing a book of your own? "}
         <Link href={fr ? "/fr/auteurs" : "/writers"}>
@@ -86,7 +89,7 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookData).replace(/</g, "\\u003c") }}
       />
       <p className="ns-p"><Link href={fr ? "/fr/books" : "/books"}>{fr ? "Livres publiés" : "Published books"}</Link></p>
-      <h1 className="ns-h1">{book.title}</h1>
+      <h1 className="ns-h1" style={{ fontSize: "clamp(25px, 3vw, 30px)" }}>{book.title}</h1>
       <div className="ns-grid-3">
         <div className="ns-card">
           <Image
@@ -146,6 +149,7 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
           </p>
         </div>
       </div>
+      <LiteraryDiscoveryLinks locale={book.language} current={book.id.replace(/-(en|fr)$/, "")} />
     </div>
   );
 }
