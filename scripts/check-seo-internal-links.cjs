@@ -16,8 +16,8 @@ function load(rel, imports = {}) {
   return exports;
 }
 const catalogue = load("app/lib/seoPublishedBooks.ts");
-const { getLiteraryLinks } = load("components/LiteraryDiscoveryLinks.tsx", {
-  "next/link": {}, "react/jsx-runtime": {}, "@/app/lib/seoPublishedBooks": catalogue,
+const { getLiteraryLinks, getLiteraryWriterHref } = load("components/LiteraryDiscoveryLinks.tsx", {
+  "next/link": {}, "next/image": {}, "react/jsx-runtime": {}, "@/app/lib/seoPublishedBooks": catalogue,
 });
 let pages = 0, links = 0;
 for (const locale of ["en", "fr"]) {
@@ -28,12 +28,19 @@ for (const locale of ["en", "fr"]) {
   for (const [id, source] of sources) {
     const found = getLiteraryLinks(locale, id);
     assert(found.length >= 2, "Missing related links for " + source);
+    const expectedWriter = ["catalogue", "first-reads"].includes(id) ? null : (locale === "fr" ? "/fr/auteurs" : "/writers");
+    assert.equal(getLiteraryWriterHref(locale, id), expectedWriter, "Invalid writing invitation: " + source);
+    if (expectedWriter) assert(fs.existsSync(path.join(root, "app", expectedWriter, "page.tsx")), "Missing writer destination: " + expectedWriter);
     const seen = new Set();
     for (const link of found) {
       assert(routes.has(link.href), "Unexpected or cross-language target: " + link.href);
       assert.notEqual(link.href, source, "Self link: " + source);
       assert(!seen.has(link.href), "Duplicate target: " + link.href);
       assert(link.title && link.note, "Descriptive title and note required");
+      if (link.cover) {
+        assert(link.cover.startsWith("/images/"), "Cover must be a local approved asset");
+        assert(fs.existsSync(path.join(root, "public", link.cover)), "Missing cover: " + link.cover);
+      }
       seen.add(link.href);
       links++;
     }
@@ -52,4 +59,5 @@ for (const [file, marker] of [
   ["components/FirstReadsExploreCollection.tsx", 'current="first-reads"'],
 ]) assert(read(file).includes(marker), "Missing rendered section: " + file);
 assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={link.href}"), "Links must be crawlable anchors");
+assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={writerHref}"), "Writing invitation must be a crawlable anchor");
 console.log("SEO-002 literary links guard passed: " + pages + " page contexts, " + links + " contextual links.");
