@@ -10,7 +10,7 @@ export function getLiteraryLinks(locale: PublicBookLocale, current: string): Lit
   const fr = locale === "fr";
   const prefix = fr ? "/fr" : "";
   const books = publicPublishedBooks[locale];
-  const catalogue = { href: prefix + "/books", title: fr ? "Livres publiés" : "Published books", note: fr ? "Romans, jeunesse et réflexions" : "Novels, children's books and reflections" };
+  const catalogue = { href: prefix + "/books", title: fr ? "Voir tous les livres publiés" : "Browse all published books", note: fr ? "Couvertures et fiches des romans, livres jeunesse (dont la série Ugo) et réflexions" : "Covers and individual pages for novels, children’s books (including Ugo) and reflections" };
   const firstReads = { href: prefix + "/first-reads/explore", title: fr ? "Premières lectures" : "First Reads", note: fr ? "Chapitres et extraits autorisés" : "Author-approved chapters and excerpts" };
   const queen = { href: prefix + "/first-reads/books/queen-amina", title: "Queen Amina: Soldier on Horseback", cover: "/images/first-reads/queen-amina-front-hd.webp", note: fr ? "Kola King · Premières lectures, texte en anglais" : "Kola King · First Reads, English text" };
   const didie = { href: prefix + "/books/didie", title: "The Story of Didie", cover: "/images/books/didie/approved-front.webp", note: fr ? "Goddy Oguzie · Roman historique en anglais" : "Goddy Oguzie · Historical fiction in English" };
@@ -49,7 +49,7 @@ export default function LiteraryDiscoveryLinks({ locale, current }: Props) {
   return (
     <section data-literary-discovery="v1" aria-label={fr ? "Poursuivre votre découverte littéraire" : "Continue your literary discovery"}
       style={{ maxWidth: 900, margin: "24px auto", padding: "20px", boxSizing: "border-box", border: "1px solid #d5e3da", borderRadius: 12, background: "#f7faf7", color: "#18392b" }}>
-      <h2 style={{ fontFamily: "Georgia, serif", fontSize: 23, margin: "0 0 12px", color: "#123d2c" }}>{fr ? "À découvrir également" : "Continue discovering books"}</h2>
+      <h2 style={{ fontFamily: "Georgia, serif", fontSize: 20, margin: "0 0 12px", color: "#123d2c" }}>{fr ? "À découvrir également" : "Continue discovering books"}</h2>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 14 }}>
         {links.map(link => (
           <li key={link.href} style={{ minWidth: 0, display: "flex", alignItems: "flex-start", gap: 10 }}>

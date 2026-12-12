@@ -101,7 +101,7 @@
   display:inline-flex;align-items:center;border:1px solid #e4cf94;background:#fff0c9;
   color:#81570b;letter-spacing:.13em;border-radius:100px;padding:6px 11px;font-size:10px;
 }
-.didieDetails h3{font-family:Georgia,serif;font-size:clamp(25px,2.65vw,34px);line-height:1.16;color:#0c4737;margin:11px 0 8px}
+.didieDetails h3{font-family:Georgia,serif;font-size:clamp(22px,2.2vw,28px);line-height:1.16;color:#0c4737;margin:11px 0 8px}
 .didieDetails p{font-family:Georgia,serif;color:#334b3f;font-size:clamp(14px,1.2vw,16px);line-height:1.5;margin:0 0 9px}
 .didieEdition{font-size:12px;font-weight:720;color:#566d5d}
 .didieAction{
@@ -119,7 +119,7 @@
   .didieFeature{grid-template-columns:87px minmax(0,1fr);gap:14px;margin-top:21px;padding:19px 15px;border-left-width:4px}
   .didieArt,.didieCover{width:86px}
   .didieDetails .eyebrow{font-size:9px;letter-spacing:.075em;padding:5px 8px}
-  .didieDetails h3{font-size:23px;margin:8px 0 6px}
+  .didieDetails h3{font-size:21px;margin:8px 0 6px}
   .didieDetails p{font-size:13px}
   .didieEdition{font-size:11px}
   .didieAction{grid-column:1/-1;justify-self:start;padding:12px 18px;font-size:13px}
@@ -325,3 +325,10 @@
 .signupHint a{display:inline-block;white-space:normal}
 .writerActions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
 .writerActions .button{white-space:normal;text-align:center}
+
+/* SEO-002: separate and clarify the secondary First Reads discovery actions. */
+.firstReadsDiscoveryLinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:10px;min-width:0}
+.firstReadsDiscoveryLinks .firstReadsDiscoverLink{display:inline-flex;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid #9abfa9;border-radius:9px;background:#fff;color:#07583c;font-size:14px;font-weight:750;line-height:1.35;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.firstReadsDiscoveryLinks .firstReadsExploreLink{display:inline-flex;align-items:center;gap:5px;color:#07583c;font-size:13px;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+.firstReadsDiscoveryLinks a:hover{color:#093a2a;text-decoration-thickness:2px}
+.firstReadsDiscoveryLinks a:focus-visible{outline:2px solid #28794f;outline-offset:3px}
