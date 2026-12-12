@@ -121,7 +121,7 @@
 }
 .primary { color: #0c241b; background: #ffcf39; border: 1px solid #efb521; box-shadow: 0 8px 18px rgba(119,96,33,.11); }
 .secondary { color: #0c6241; background:rgba(255,255,255,.78);border:1px solid #b1d9c2; }
-.edition { color:#51665c; font-size:.81rem; margin:9px 0 6px; line-height:1.5; }
+.edition { display: table; max-width: min(100%, 500px); box-sizing: border-box; color:#40584c; background:#fffaf0; border-radius:4px; padding:3px 6px; font-size:.81rem; margin:9px 0 6px; line-height:1.5; }
 .languageSwitch { color:#1d6c51; font-size: .79rem; text-underline-offset:3px; }
 .highlights { background: #fffef9; border-bottom:1px solid #eee7d7; }
 .highlightGrid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); padding:32px 0; gap:30px; }
@@ -201,6 +201,9 @@
  .authorInner{grid-template-columns:1fr;gap:12px;}
  .authorMotif{width:58px;height:58px;font-size:18px;box-shadow:inset 0 0 0 5px #f6f0df;}
  .finalInner{flex-direction:column;align-items:flex-start;gap:19px;}
+ /* The desktop 490px flex basis must not become a vertical height on mobile. */
+ .finalInner .actions{flex:0 0 auto;width:100%;max-width:330px;}
+ .heroText{box-sizing:border-box;}
  .finalSection h2{font-size:1.5rem;}
 }
 @media (prefers-reduced-motion:reduce){.button{transition:none;}.button:hover{transform:none;}}
