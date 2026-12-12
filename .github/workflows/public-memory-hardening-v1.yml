@@ -63,3 +63,4 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/public-server.log' EXIT
           for i in $(seq 1 30); do if curl -fsS http://localhost:3100/ >/tmp/home.html; then break; fi; sleep 1; done
           node scripts/verify-public-image-memory.cjs
+          node scripts/verify-literary-structured-data.cjs

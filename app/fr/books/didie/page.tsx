@@ -1,3 +1,5 @@
+import { LiteraryJsonLd } from "@/components/LiteraryJsonLd";
+import { didieGraph } from "@/app/lib/literaryStructuredData";
 import DidieBookPage from "@/components/DidieBookPage";
 import { buildMetadata } from "@/app/seo";
 
@@ -11,5 +13,5 @@ export const metadata = buildMetadata({
 });
 
 export default function DidieFrenchPage() {
-  return <DidieBookPage language="fr" />;
+  return <><LiteraryJsonLd data={didieGraph("fr")} /><DidieBookPage language="fr" /></>;
 }
