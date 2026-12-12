@@ -61,3 +61,30 @@ for (const [file, marker] of [
 assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={link.href}"), "Links must be crawlable anchors");
 assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={writerHref}"), "Writing invitation must be a crawlable anchor");
 console.log("SEO-002 literary links guard passed: " + pages + " page contexts, " + links + " contextual links.");
+
+// SEO-004: all five existing concise-profile titles have localized editorial reading guides.
+let guides = 0;
+for (const locale of ["en", "fr"]) {
+  const books = catalogue.publicPublishedBooks[locale];
+  for (const book of books) {
+    const copy = catalogue.publishedBookSearchCopy(book);
+    assert(copy.title.includes(book.title) && copy.title.includes(book.author), "Search title identity lost: " + book.id);
+    assert(copy.description.startsWith(book.summary), "Original summary lost: " + book.id);
+    if (book.id.startsWith("a-place-in-the-sun-")) {
+      assert(!book.readingGuide, "Do not alter the existing full literary presentation");
+      continue;
+    }
+    assert(book.readingGuide?.category && book.readingGuide.introduction, "Missing reading guide: " + book.id);
+    assert.equal(book.readingGuide.questions.length, 2, "Expected two discussion questions: " + book.id);
+    assert(book.readingGuide.questions.every(q => q.endsWith("?")), "Discussion prompts must be questions: " + book.id);
+    assert(copy.title.includes(book.readingGuide.category) && copy.description.includes(book.themes), "Missing discovery copy: " + book.id);
+    const other = catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].find(item => item.href === book.alternateHref);
+    assert(other?.readingGuide && other.alternateHref === book.href, "Missing reciprocal bilingual guide: " + book.id);
+    assert.notEqual(other.readingGuide.introduction, book.readingGuide.introduction, "Guide not localized: " + book.id);
+    guides++;
+  }
+}
+assert.equal(guides, 10);
+assert(read("components/SeoPublishedBookPages.tsx").includes("book.readingGuide.questions.map"), "Reading guide must be rendered on the public profile");
+for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]) assert(read(file).includes("...publishedBookSearchCopy(book)"), "Missing localized search copy: " + file);
+console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page contexts.");
