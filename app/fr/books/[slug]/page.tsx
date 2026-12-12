@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/app/seo";
-import { publicPublishedBooks, publishedBookSearchCopy } from "@/app/lib/seoPublishedBooks";
+import { publicPublishedBooks, publishedBookSearchDescription } from "@/app/lib/seoPublishedBooks";
 import { SeoPublishedBookProfile } from "@/components/SeoPublishedBookPages";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const book = findBook(slug);
   if (!book) return { title: "Livre introuvable | NextScenes", robots: { index: false } };
   return buildMetadata({
-    ...publishedBookSearchCopy(book),
+    title: book.title + " de " + book.author + " | " + (book.readingGuide?.category || "Livre publié") + " | NextScenes",
+    description: publishedBookSearchDescription(book),
     path: book.href,
     image: book.cover,
     locale: "fr",

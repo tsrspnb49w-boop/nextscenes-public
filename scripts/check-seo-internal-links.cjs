@@ -67,9 +67,8 @@ let guides = 0;
 for (const locale of ["en", "fr"]) {
   const books = catalogue.publicPublishedBooks[locale];
   for (const book of books) {
-    const copy = catalogue.publishedBookSearchCopy(book);
-    assert(copy.title.includes(book.title) && copy.title.includes(book.author), "Search title identity lost: " + book.id);
-    assert(copy.description.startsWith(book.summary), "Original summary lost: " + book.id);
+    const description = catalogue.publishedBookSearchDescription(book);
+    assert(description.startsWith(book.summary), "Original summary lost: " + book.id);
     if (book.id.startsWith("a-place-in-the-sun-")) {
       assert(!book.readingGuide, "Do not alter the existing full literary presentation");
       continue;
@@ -77,7 +76,7 @@ for (const locale of ["en", "fr"]) {
     assert(book.readingGuide?.category && book.readingGuide.introduction, "Missing reading guide: " + book.id);
     assert.equal(book.readingGuide.questions.length, 2, "Expected two discussion questions: " + book.id);
     assert(book.readingGuide.questions.every(q => q.endsWith("?")), "Discussion prompts must be questions: " + book.id);
-    assert(copy.title.includes(book.readingGuide.category) && copy.description.includes(book.themes), "Missing discovery copy: " + book.id);
+    assert(description.includes(book.themes), "Missing discovery copy: " + book.id);
     const other = catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].find(item => item.href === book.alternateHref);
     assert(other?.readingGuide && other.alternateHref === book.href, "Missing reciprocal bilingual guide: " + book.id);
     assert.notEqual(other.readingGuide.introduction, book.readingGuide.introduction, "Guide not localized: " + book.id);
@@ -86,5 +85,9 @@ for (const locale of ["en", "fr"]) {
 }
 assert.equal(guides, 10);
 assert(read("components/SeoPublishedBookPages.tsx").includes("book.readingGuide.questions.map"), "Reading guide must be rendered on the public profile");
-for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]) assert(read(file).includes("...publishedBookSearchCopy(book)"), "Missing localized search copy: " + file);
+for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]) {
+  const source = read(file);
+  assert(source.includes("description: publishedBookSearchDescription(book)"), "Missing localized search copy: " + file);
+  assert(/title: book\.title.*book\.author.*book\.readingGuide\?\.category/.test(source), "Search title identity and category must remain explicit: " + file);
+}
 console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page contexts.");

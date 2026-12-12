@@ -209,11 +209,7 @@ export function getPublicBook(locale: PublicBookLocale, id: string): PublicBook 
 }
 
 // Keep the published summary intact and use the existing themes in search descriptions.
-export function publishedBookSearchCopy(book: PublicBook): { title: string; description: string } {
+export function publishedBookSearchDescription(book: PublicBook): string {
   const fr = book.language === "fr";
-  const category = book.readingGuide?.category || (fr ? "Livre publié" : "Published Book");
-  return {
-    title: book.title + (fr ? " de " : " by ") + book.author + " | " + category + " | NextScenes",
-    description: book.readingGuide ? book.summary + (fr ? " Thèmes : " : " Themes: ") + book.themes + "." : book.summary + (fr ? " Présentation en français du livre de " : " Discover the book by ") + book.author + ".",
-  };
+  return book.readingGuide ? book.summary + (fr ? " Thèmes : " : " Themes: ") + book.themes + "." : book.summary + (fr ? " Présentation en français du livre de " : " Discover the book by ") + book.author + ".";
 }
