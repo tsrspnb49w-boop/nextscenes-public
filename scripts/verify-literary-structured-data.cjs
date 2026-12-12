@@ -26,7 +26,10 @@ async function verify(r) {
   assert.equal(page.isPartOf["@id"],site+"/#website");
   const canonical=[...html.matchAll(/<link\b[^>]*>/gi)].find(m=>/\brel=["']canonical["']/i.test(m[0]));
   assert(canonical,r.path+" canonical missing");
-  assert.equal(canonical[0].match(/\bhref=["']([^"']+)["']/i)?.[1],site+r.path,r.path+" canonical URL");
+  const canonicalHref=canonical[0].match(/\bhref=["']([^"']+)["']/i)?.[1];
+  assert(canonicalHref,r.path+" canonical href missing");
+  // Next.js may serialize the root URL without its equivalent trailing slash.
+  assert.equal(r.path==="/"&&canonicalHref===site?site+"/":canonicalHref,site+r.path,r.path+" canonical URL");
   if(r.type==="home"){
     assert.equal(nodes.find(n=>n["@type"]==="Organization")?.name,"NextScenes");
     assert.equal(nodes.find(n=>n["@type"]==="WebSite")?.["@id"],site+"/#website");
