@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/app/seo";
-import { publicPublishedBooks } from "@/app/lib/seoPublishedBooks";
+import { publicPublishedBooks, publishedBookSearchDescription } from "@/app/lib/seoPublishedBooks";
 import { SeoPublishedBookProfile } from "@/components/SeoPublishedBookPages";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const book = findBook(slug);
   if (!book) return { title: "Book not found | NextScenes", robots: { index: false } };
   return buildMetadata({
-    title: book.title + " by " + book.author + " | Published Book | NextScenes",
-    description: book.summary + " Discover the book by " + book.author + ".",
+    title: book.title + " by " + book.author + " | " + (book.readingGuide?.category || "Published Book") + " | NextScenes",
+    description: publishedBookSearchDescription(book),
     path: book.href,
     image: book.cover,
     languages: { en: book.href, fr: book.alternateHref },

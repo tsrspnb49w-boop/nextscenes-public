@@ -11,6 +11,7 @@ export type PublicBook = {
   isbn?: string;
   overview?: string[];
   authorBio?: string;
+  readingGuide?: { category: string; introduction: string; questions: string[] };
   href: string;
   alternateHref: string;
   cover: string;
@@ -46,6 +47,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-butterfly-en",
+      readingGuide: {"category":"Children’s story","introduction":"Read together and talk about how curiosity can lead to learning, and how courage and respect can guide us when we meet something unfamiliar.","questions":["What is the difference between curiosity and carelessness?","How can we show kindness and respect to older people?"]},
       title: "Ugo and the Butterfly Woman",
       language: "en",
       href: "/books/ugo-and-the-butterfly-woman",
@@ -58,6 +60,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-dog-en",
+      readingGuide: {"category":"Children’s story","introduction":"A reading choice for conversations about friendship with animals, the responsibilities of caring for a pet and the meaning of loyalty.","questions":["How can we show a pet that we care?","What does it mean to be a loyal friend, even when words are not needed?"]},
       title: "Ugo and Her Pet Dog",
       language: "en",
       href: "/books/ugo-and-her-pet-dog",
@@ -70,6 +73,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-awa-en",
+      readingGuide: {"category":"Children’s story","introduction":"Read together and explore the everyday choices that help friendships grow. The book’s themes offer an opportunity to discuss kindness and understanding at home or in a reading group.","questions":["How can we help a friend feel understood?","What small acts of kindness can strengthen a friendship?"]},
       title: "Ugo and Her Friend, Awa",
       language: "en",
       href: "/books/ugo-and-her-friend-awa",
@@ -82,6 +86,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "tarllus-en",
+      readingGuide: {"category":"Novel","introduction":"For readers interested in moral choices and their consequences, Tarllus’s journey offers a starting point for reflection on responsibility and the character we develop through our decisions.","questions":["What makes a difficult choice the right one?","How should a person respond to the consequences of a decision?"]},
       title: "The Trials of Tarllus",
       language: "en",
       href: "/books/the-trials-of-tarllus",
@@ -94,6 +99,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "wayfarer-en",
+      readingGuide: {"category":"Reflections on life","introduction":"A reading choice for quiet reflection or thoughtful discussion about personal values, the decisions that shape our lives and the search for meaning.","questions":["Which values help us make difficult decisions?","How can reflection change the way we respond to everyday challenges?"]},
       title: "Reflections of the Wayfarer",
       language: "en",
       href: "/books/reflections-of-the-wayfarer",
@@ -130,6 +136,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-butterfly-fr",
+      readingGuide: {"category":"Livre jeunesse","introduction":"Lisez ensemble et échangez sur ce que la curiosité peut nous apprendre, et sur la manière dont le courage et le respect peuvent nous guider face à l’inconnu.","questions":["Quelle différence y a-t-il entre la curiosité et l’imprudence ?","Comment témoigner de la bienveillance et du respect aux personnes âgées ?"]},
       title: "Ugo et la Femme-Papillon",
       language: "fr",
       href: "/fr/books/ugo-et-la-femme-papillon",
@@ -142,6 +149,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-dog-fr",
+      readingGuide: {"category":"Livre jeunesse","introduction":"Une lecture pour échanger sur l’amitié avec les animaux, la responsabilité de prendre soin d’un animal de compagnie et le sens de la fidélité.","questions":["Comment montrer à un animal que nous prenons soin de lui ?","Que signifie être un ami fidèle, même lorsque les mots ne sont pas nécessaires ?"]},
       title: "Ugo et son petit chien",
       language: "fr",
       href: "/fr/books/ugo-et-son-petit-chien",
@@ -154,6 +162,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "ugo-awa-fr",
+      readingGuide: {"category":"Livre jeunesse","introduction":"Lisez ensemble et explorez les gestes du quotidien qui font grandir l’amitié. Les thèmes du livre invitent à parler de bienveillance et de compréhension en famille ou dans un club de lecture.","questions":["Comment aider un ami à se sentir compris ?","Quels petits gestes de bienveillance peuvent renforcer une amitié ?"]},
       title: "Ugo et son amie Awa",
       language: "fr",
       href: "/fr/books/ugo-et-son-amie-awa",
@@ -166,6 +175,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "tarllus-fr",
+      readingGuide: {"category":"Roman","introduction":"Pour les lecteurs qui s’intéressent aux choix moraux et à leurs conséquences, le parcours de Tarllus invite à réfléchir à la responsabilité et au caractère que nos décisions contribuent à former.","questions":["Qu’est-ce qui rend un choix difficile juste ?","Comment assumer les conséquences d’une décision ?"]},
       title: "Les Épreuves de Tarllus",
       language: "fr",
       href: "/fr/books/les-epreuves-de-tarllus",
@@ -178,6 +188,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
     },
     {
       id: "wayfarer-fr",
+      readingGuide: {"category":"Réflexions sur la vie","introduction":"Une lecture propice à la réflexion personnelle ou aux échanges sur les valeurs humaines, les décisions qui façonnent notre existence et la recherche de sens.","questions":["Quelles valeurs nous aident à prendre des décisions difficiles ?","Comment la réflexion peut-elle changer notre manière d’aborder les difficultés du quotidien ?"]},
       title: "Réflexions d’un Voyageur",
       language: "fr",
       href: "/fr/books/reflexions-dun-voyageur",
@@ -195,4 +206,10 @@ export function getPublicBook(locale: PublicBookLocale, id: string): PublicBook 
   const book = publicPublishedBooks[locale].find((entry) => entry.id === id);
   if (!book) throw new Error("Unknown public book record: " + id);
   return book;
+}
+
+// Keep the published summary intact and use the existing themes in search descriptions.
+export function publishedBookSearchDescription(book: PublicBook): string {
+  const fr = book.language === "fr";
+  return book.readingGuide ? book.summary + (fr ? " Thèmes : " : " Themes: ") + book.themes + "." : book.summary + (fr ? " Présentation en français du livre de " : " Discover the book by ") + book.author + ".";
 }
