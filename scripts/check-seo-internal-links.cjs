@@ -103,7 +103,9 @@ console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page c
    for (const book of ugo) assert(catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].some(other => other.href === book.alternateHref), "Missing alternate edition");
  }
  assert(youngReadersSource.includes('const hasPreview = book.id.startsWith("ugo-dog-")'));
- assert(youngReadersSource.includes('youngReaders=ugo-pet-dog-en'));
+ assert(youngReadersSource.includes('youngReaders=ugo-pet-dog-" + locale'));
+ assert(youngReadersSource.includes('/young-readers/ugo-pet-dog-fr/cover.webp'));
+ assert(youngReadersSource.includes('ugoWorkbookHref(fr ? "en" : "fr")'));
  assert(youngReadersSource.includes('/young-readers/ugo-pet-dog-en/page-01.webp'));
  assert(youngReadersSource.includes('Coming Soon') && youngReadersSource.includes('Bientôt disponible'));
  assert(youngReadersSource.includes('href={book.alternateHref}') && youngReadersSource.includes('styles.editionLink'));
