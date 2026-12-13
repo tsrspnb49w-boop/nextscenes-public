@@ -34,10 +34,19 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
             {/* The same authorised public front cover used by the Enhanced Reader. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={ugoWorkbookCover} alt="Ugo and Her Pet Dog — Reading and Activity Workbook" width={136} height={176} loading="lazy" className={styles.workbookArt}/>
-            <p>{fr ? "Première édition en anglais · 7–10 ans · Aperçu permanent de 20 pages" : "English First Edition · Ages 7–10 · Permanent 20-page preview"}</p>
+            <p>{fr ? "Première édition en anglais · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
             <a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(locale)}>{fr ? "Ouvrir l’aperçu en anglais" : "Open English workbook preview"} →</a>
             <span className={styles.status}>{fr ? "Édition française : bientôt disponible" : "French workbook: Coming Soon"}</span>
           </> : <>
+            <div className={styles.provisionalCover} role="img" aria-label={fr ? "Maquette provisoire du cahier, non définitive" : "Provisional workbook cover, not final artwork"}>
+              <div className={styles.provisionalBrand}>NextScenes</div>
+              <div className={styles.provisionalSeries}>{fr ? "COLLECTION JEUNES LECTEURS" : "YOUNG READERS COLLECTION"}</div>
+              <strong>{book.title}</strong>
+              <span>{fr ? "Cahier de lecture et d’activités" : "Reading and Activity Workbook"}</span>
+              <Image src={book.cover} alt="" width={100} height={100} sizes="100px" className={styles.provisionalArt}/>
+              <small>{fr ? "D’après l’histoire de Goddy Oguzie" : "Based on the story by Goddy Oguzie"}</small>
+              <div className={styles.provisionalFooter}>{fr ? "MAQUETTE PROVISOIRE" : "PROVISIONAL COVER"}</div>
+            </div>
             <span className={styles.status}>{fr ? "Bientôt disponible" : "Coming Soon"}</span>
             <p>{fr ? "Éditions anglaise et française en préparation." : "English and French workbooks in preparation."}</p>
           </>}
