@@ -27,6 +27,7 @@ function normalizePath(pathname: string) {
 const ROUTE_PAIRS: Array<[string, string]> = [
   ["/", "/fr"],
   ["/books", "/fr/books"],
+  ["/young-readers", "/fr/jeunes-lecteurs"],
   ["/first-reads", "/fr/first-reads"],
   ["/first-reads/explore", "/fr/first-reads/explore"],
   ["/first-reads/books", "/fr/first-reads/books"],
@@ -139,6 +140,7 @@ export default function SiteNav() {
 
   const MORE = useMemo(
     () => [
+      { href: "/young-readers", frHref: "/jeunes-lecteurs", en: "Young Readers Collection", fr: "Collection Jeunes Lecteurs" },
       { href: "/books", frHref: "/books", en: "Published books", fr: "Livres publiés" },
       { href: "/reader-view", appRoute: true, en: "Reader View", fr: "Espace de lecture" },
       { href: "/about", frHref: "/about", en: "About", fr: "À propos" },
