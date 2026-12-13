@@ -267,6 +267,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <Link className={`${styles.button} ${styles.gold}`} href={storiesHref}>{t.read} →</Link>
               <a className={`${styles.button} ${styles.green}`} href={`${appUrl}/register?lang=${language}&intent=writer`}>{t.write} →</a>
             </div>
+            <p style={{margin:"12px 0 8px"}}><Link className={styles.textLink} style={{fontWeight:750,fontSize:"1.05rem"}} href={language === "fr" ? "/fr/jeunes-lecteurs" : "/young-readers"}>{language === "fr" ? "Collection Jeunes Lecteurs" : "Young Readers Collection"} →</Link></p>
             <p className={styles.signupHint}>{t.signupHint} <a className={styles.textLink} href={`${appUrl}/?lang=${language}`}>{t.returning}</a></p>
             <p className={styles.confidence}>✓ {t.confidence}</p>
             <div className={styles.heroHelpLinks}>
