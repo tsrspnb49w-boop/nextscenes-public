@@ -5,9 +5,11 @@ import styles from "./YoungReadersCollection.module.css";
 
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.nextscenes.org").replace(/\/+$/, "");
 export function ugoWorkbookHref(locale: PublicBookLocale) {
-  return appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-pet-dog-en";
+  return appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-pet-dog-" + locale;
 }
-export const ugoWorkbookCover = appUrl + "/young-readers/ugo-pet-dog-en/page-01.webp";
+export function ugoWorkbookCover(locale: PublicBookLocale) {
+  return appUrl + (locale === "fr" ? "/young-readers/ugo-pet-dog-fr/cover.webp" : "/young-readers/ugo-pet-dog-en/page-01.webp");
+}
 
 export default function YoungReadersCollection({locale}: {locale: PublicBookLocale}) {
   const fr = locale === "fr";
@@ -33,10 +35,10 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
           {hasPreview ? <>
             {/* The same authorised public front cover used by the Enhanced Reader. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={ugoWorkbookCover} alt="Ugo and Her Pet Dog — Reading and Activity Workbook" width={136} height={176} loading="lazy" className={styles.workbookArt}/>
-            <p>{fr ? "Première édition en anglais · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
-            <a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(locale)}>{fr ? "Ouvrir l’aperçu en anglais" : "Open English workbook preview"} →</a>
-            <span className={styles.status}>{fr ? "Édition française : bientôt disponible" : "French workbook: Coming Soon"}</span>
+            <img src={ugoWorkbookCover(locale)} alt={fr ? "Ugo et son petit chien — Cahier de lecture et d’activités" : "Ugo and Her Pet Dog — Reading and Activity Workbook"} width={136} height={176} loading="lazy" className={styles.workbookArt}/>
+            <p>{fr ? "Première édition française · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
+            <a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(locale)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
+            <a className={styles.editionLink} href={ugoWorkbookHref(fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
           </> : <>
             <div className={styles.provisionalCover} role="img" aria-label={fr ? "Maquette provisoire du cahier, non définitive" : "Provisional workbook cover, not final artwork"}>
               <div className={styles.provisionalBrand}>NextScenes</div>
