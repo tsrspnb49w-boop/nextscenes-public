@@ -91,3 +91,23 @@ for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]
   assert(/title: book\.title.*book\.author.*book\.readingGuide\?\.category/.test(source), "Search title identity and category must remain explicit: " + file);
 }
 console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page contexts.");
+
+
+ // Young Readers: preserve bilingual discoverability and the public preview boundary.
+ const youngReadersSource = read("components/YoungReadersCollection.tsx");
+ const youngReadersHome = read("components/PublicHomepageV2.tsx");
+ for (const locale of ["en", "fr"]) {
+   const ugo = catalogue.publicPublishedBooks[locale].filter(book => book.id.startsWith("ugo-"));
+   assert.equal(ugo.length, 3, "Three Ugo storybook families required");
+   assert.equal(ugo.filter(book => book.id.startsWith("ugo-dog-")).length, 1);
+   for (const book of ugo) assert(catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].some(other => other.href === book.alternateHref), "Missing alternate edition");
+ }
+ assert(youngReadersSource.includes('const hasPreview = book.id.startsWith("ugo-dog-")'));
+ assert(youngReadersSource.includes('youngReaders=ugo-pet-dog-en'));
+ assert(youngReadersSource.includes('/young-readers/ugo-pet-dog-en/page-01.webp'));
+ assert(youngReadersSource.includes('Coming Soon') && youngReadersSource.includes('Bientôt disponible'));
+ assert(youngReadersSource.includes('href={book.alternateHref}') && youngReadersSource.includes('styles.editionLink'));
+ const collectionIndex = youngReadersHome.indexOf('id="young-readers"');
+ assert(collectionIndex > youngReadersHome.indexOf('QUEEN_AMINA_FIRST_READS.title') && collectionIndex < youngReadersHome.indexOf('id="community"'), "Young Readers must follow Queen Amina and precede Community");
+ assert(read("components/YoungReadersCollection.module.css").includes("text-decoration:underline"));
+ console.log("Young Readers bilingual collection and homepage placement guards passed.");
