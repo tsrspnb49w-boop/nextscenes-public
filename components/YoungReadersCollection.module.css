@@ -1,0 +1,20 @@
+.intro{margin:0 0 22px;color:#365b49;font-size:1.05rem;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin:18px 0 26px}
+.family{display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid #c9ded2;border-radius:18px;background:#fffefa;box-shadow:0 8px 22px #143d2709}
+.story{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.coverLink{display:block;align-self:center;line-height:0;margin:0 auto 16px}
+.cover{display:block;width:min(100%,180px);height:auto;aspect-ratio:1;object-fit:contain;margin:auto;border-radius:6px}
+.family h2{font-family:Georgia,serif;font-size:clamp(19px,2vw,23px);line-height:1.3;color:#124c38;margin:0 0 8px}
+.language{font-size:.88rem;color:#50675b;margin:0 0 10px}
+.summary{line-height:1.55;color:#304c3f;margin:0 0 16px}
+.actions{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.editionLink{color:#075e43!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.workbook{margin-top:20px;padding-top:18px;border-top:1px solid #d3e2d9;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.workbook h3{font-size:17px;margin:0;color:#174d38}
+.workbook p{margin:0;font-size:.9rem;line-height:1.55;color:#40594c}
+.workbookArt{display:block;max-width:136px;width:100%;height:auto;margin:3px auto 8px;border:1px solid #c9d8cf;border-radius:5px;box-shadow:0 4px 10px #164e391a}
+.status{display:inline-block;font-size:.79rem;font-weight:700;color:#52675b;border:1px solid #d0ddd4;border-radius:999px;padding:5px 10px;background:#f0f5ef}
+.family a:focus-visible{outline:3px solid #91703f;outline-offset:4px}
+.family :global(.ns-btn){white-space:normal;text-align:center;max-width:100%;box-sizing:border-box}
+@media(max-width:880px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.grid{grid-template-columns:1fr;gap:14px}.family{padding:16px}.cover{width:155px}.workbookArt{max-width:125px}}
