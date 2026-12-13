@@ -267,6 +267,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <Link className={`${styles.button} ${styles.gold}`} href={storiesHref}>{t.read} →</Link>
               <a className={`${styles.button} ${styles.green}`} href={`${appUrl}/register?lang=${language}&intent=writer`}>{t.write} →</a>
             </div>
+            <p style={{margin:"12px 0 8px"}}><Link className={styles.textLink} style={{fontWeight:750,fontSize:"1.05rem"}} href={language === "fr" ? "/fr/jeunes-lecteurs" : "/young-readers"}>{language === "fr" ? "Collection Jeunes Lecteurs" : "Young Readers Collection"} →</Link></p>
             <p className={styles.signupHint}>{t.signupHint} <a className={styles.textLink} href={`${appUrl}/?lang=${language}`}>{t.returning}</a></p>
             <p className={styles.confidence}>✓ {t.confidence}</p>
             <div className={styles.heroHelpLinks}>
@@ -412,6 +413,24 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               {language === "fr" ? "Lire le livre" : "Read the Book"} →
             </a>
           </aside>
+        </div>
+      </section>
+
+      <section className={styles.youngReaders} id="young-readers" aria-labelledby="young-readers-heading">
+        <div className={styles.wrap}>
+          <article className={styles.youngReadersCard}>
+            <Link href={language === "fr" ? "/fr/jeunes-lecteurs" : "/young-readers"} className={styles.youngReadersArt} aria-label={language === "fr" ? "Découvrir la collection Jeunes Lecteurs" : "Explore the Young Readers Collection"}>
+              <Image src={language === "fr" ? "/images/covers/featured-flat/ugo-femme-papillon.webp" : "/images/covers/featured-flat/ugo-butterfly-woman.webp"} alt={language === "fr" ? "Ugo et la Femme-Papillon" : "Ugo and the Butterfly Woman"} width={140} height={140} sizes="140px"/>
+              <Image src={language === "fr" ? "/images/covers/featured-flat/ugo-et-son-petit-chien.webp" : "/images/covers/ugo-her-pet-dog-flat-2d.webp"} alt={language === "fr" ? "Ugo et son petit chien" : "Ugo and Her Pet Dog"} width={140} height={140} sizes="140px"/>
+            </Link>
+            <div className={styles.youngReadersCopy}>
+              <div className={styles.eyebrow}>{language === "fr" ? "LIRE · APPRENDRE · GRANDIR" : "READ · LEARN · GROW"}</div>
+              <h2 id="young-readers-heading">{language === "fr" ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</h2>
+              <p>{language === "fr" ? "Pars à l’aventure avec Ugo ! Des histoires en français et en anglais, des mots à découvrir et des activités à partager avec un adulte de confiance." : "Come on an adventure with Ugo! Discover English and French storybooks, new words and activities to enjoy with a trusted adult."}</p>
+              <p className={styles.youngReadersNote}>{language === "fr" ? "Cahier d’activités en français et en anglais, 7–10 ans." : "Activity workbook in English and French, ages 7–10."}</p>
+              <Link className={`${styles.button} ${styles.green}`} href={language === "fr" ? "/fr/jeunes-lecteurs" : "/young-readers"}>{language === "fr" ? "Explorer la collection" : "Explore Young Readers"} →</Link>
+            </div>
+          </article>
         </div>
       </section>
 

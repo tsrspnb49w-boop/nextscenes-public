@@ -332,3 +332,17 @@
 .firstReadsDiscoveryLinks .firstReadsExploreLink{display:inline-flex;align-items:center;gap:5px;color:#07583c;font-size:13px;font-weight:700;line-height:1.4;text-decoration:underline;text-underline-offset:3px;white-space:normal}
 .firstReadsDiscoveryLinks a:hover{color:#093a2a;text-decoration-thickness:2px}
 .firstReadsDiscoveryLinks a:focus-visible{outline:2px solid #28794f;outline-offset:3px}
+
+
+/* Young Readers: dedicated compact homepage invitation. */
+.youngReaders{padding:0 0 36px;background:#fffefa}
+.youngReadersCard{display:grid;grid-template-columns:minmax(210px,300px) minmax(0,1fr);gap:clamp(18px,4vw,42px);align-items:center;padding:clamp(20px,3vw,34px);border:1px solid #c8ddcf;border-left:5px solid #28704e;border-radius:20px;background:linear-gradient(125deg,#f4f9f0,#fffdf6);box-shadow:0 8px 24px #173d2810}
+.youngReadersArt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center;text-decoration:none}
+.youngReadersArt img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:6px;box-shadow:0 5px 12px #183b3022}
+.youngReadersCopy{min-width:0}
+.youngReadersCopy h2{font-family:Georgia,serif;color:#124c38;font-size:clamp(25px,3vw,36px);line-height:1.15;margin:10px 0}
+.youngReadersCopy p{color:#334f40;line-height:1.55;margin:0 0 10px}
+.youngReadersCopy .youngReadersNote{font-size:.84rem;color:#52685c;font-weight:650}
+.youngReadersCopy .button{white-space:normal;text-align:center;margin-top:5px}
+.youngReadersCard a:focus-visible{outline:3px solid #91703f;outline-offset:4px}
+@media(max-width:650px){.youngReaders{padding-bottom:24px}.youngReadersCard{grid-template-columns:1fr;gap:16px;padding:18px}.youngReadersArt{max-width:240px;margin:auto}.youngReadersCopy h2{font-size:25px}}
