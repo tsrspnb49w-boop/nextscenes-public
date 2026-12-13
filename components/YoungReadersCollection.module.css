@@ -23,3 +23,23 @@
 .provisionalCover{box-sizing:border-box;width:136px;aspect-ratio:8.5/11;margin:3px auto 8px;padding:8px 8px 5px;border:1px solid #c9d8cf;border-top:5px solid #225e48;border-radius:5px;background:#f7f6ef;box-shadow:0 4px 10px #164e391a;color:#174d38;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;overflow:hidden}
 .provisionalBrand{font:700 8px/1.2 Georgia,serif}.provisionalSeries{font:700 5.5px/1.2 system-ui,sans-serif;letter-spacing:.025em}.provisionalCover strong{font:700 10px/1.15 Georgia,serif}.provisionalCover span{font:600 7px/1.2 system-ui,sans-serif}.provisionalArt{display:block;width:64px;height:64px;object-fit:contain;align-self:center;margin:2px auto}.provisionalCover small{font-size:5.5px;line-height:1.2}.provisionalFooter{font:700 5.5px/1.2 system-ui,sans-serif;border-top:1px solid #c4d3c9;padding-top:3px;width:100%;margin-top:auto}
 @media(max-width:580px){.provisionalCover{width:125px}.provisionalArt{width:55px;height:55px}}
+
+/* Equal bookplate dimensions; reserve two title lines in the English multi-column layout. */
+.family{--workbook-width:136px;--workbook-art:82px}
+:global([lang="fr"]) .family{--workbook-art:67px}
+.workbookArt,.provisionalCover{box-sizing:border-box;width:var(--workbook-width);max-width:100%;height:auto;aspect-ratio:8.5/11;flex-shrink:0}
+.workbookArt{object-fit:contain}
+.provisionalCover{gap:2px;padding:6px 7px 4px}
+.provisionalCover strong{font-size:9px;line-height:1.12;min-height:2.24em}
+.provisionalArt{width:var(--workbook-art);height:var(--workbook-art);flex-shrink:0;object-fit:contain;margin:0 auto}
+.provisionalCover small{font-size:5.4px}
+@media(min-width:581px){
+  :global([lang="en"]) .family h2{min-block-size:2.6em}
+}
+@media(min-width:1050px){
+  .summary{min-block-size:4.65em}
+}
+@media(max-width:580px){
+  .family{--workbook-width:125px;--workbook-art:75px}
+  :global([lang="fr"]) .family{--workbook-art:61px}
+}
