@@ -346,3 +346,13 @@
 .youngReadersCopy .button{white-space:normal;text-align:center;margin-top:5px}
 .youngReadersCard a:focus-visible{outline:3px solid #91703f;outline-offset:4px}
 @media(max-width:650px){.youngReaders{padding-bottom:24px}.youngReadersCard{grid-template-columns:1fr;gap:16px;padding:18px}.youngReadersArt{max-width:240px;margin:auto}.youngReadersCopy h2{font-size:25px}}
+
+/* First Reads primary CTA must retain contrast in every link state, including global anchor hover. */
+.firstReadsFeature a.firstReadsAction,
+.firstReadsFeature a.firstReadsAction:visited,
+.firstReadsFeature a.firstReadsAction:hover,
+.firstReadsFeature a.firstReadsAction:focus-visible,
+.firstReadsFeature a.firstReadsAction:active{color:#fff;text-decoration:none}
+.firstReadsFeature a.firstReadsAction:hover,
+.firstReadsFeature a.firstReadsAction:active{background:#09563e}
+.firstReadsFeature a.firstReadsAction:focus-visible{outline:3px solid #a8782d;outline-offset:3px}
