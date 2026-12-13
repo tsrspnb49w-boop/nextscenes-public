@@ -5,6 +5,8 @@ import { publicPublishedBooks } from "@/app/lib/seoPublishedBooks";
 const routes = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/fr", priority: 1.0, changeFrequency: "weekly" },
+  { path: "/young-readers", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/fr/jeunes-lecteurs", priority: 0.8, changeFrequency: "monthly" },
   { path: "/books/didie", priority: 0.85, changeFrequency: "monthly" },
   { path: "/fr/books/didie", priority: 0.85, changeFrequency: "monthly" },
   { path: "/about", priority: 0.9, changeFrequency: "monthly" },
