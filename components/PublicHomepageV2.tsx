@@ -427,7 +427,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <div className={styles.eyebrow}>{language === "fr" ? "LIRE · APPRENDRE · GRANDIR" : "READ · LEARN · GROW"}</div>
               <h2 id="young-readers-heading">{language === "fr" ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</h2>
               <p>{language === "fr" ? "Pars à l’aventure avec Ugo ! Des histoires en français et en anglais, des mots à découvrir et des activités à partager avec un adulte de confiance." : "Come on an adventure with Ugo! Discover English and French storybooks, new words and activities to enjoy with a trusted adult."}</p>
-              <p className={styles.youngReadersNote}>{language === "fr" ? "Cahier d’activités : aperçu permanent en anglais, 7–10 ans." : "Activity workbook: permanent English preview, ages 7–10."}</p>
+              <p className={styles.youngReadersNote}>{language === "fr" ? "Cahier d’activités en français et en anglais, 7–10 ans." : "Activity workbook in English and French, ages 7–10."}</p>
               <Link className={`${styles.button} ${styles.green}`} href={language === "fr" ? "/fr/jeunes-lecteurs" : "/young-readers"}>{language === "fr" ? "Explorer la collection" : "Explore Young Readers"} →</Link>
             </div>
           </article>
