@@ -121,7 +121,7 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
             <a className="ns-btn ns-btn-primary" href={book.amazonSearchUrl} target="_blank" rel="noopener noreferrer">
               {book.id.startsWith("a-place-in-the-sun")
                 ? (fr ? "Voir le livre sur Amazon" : "View paperback on Amazon")
-                : (fr ? "Rechercher ce livre sur Amazon" : "Find this book on Amazon")}
+                : (fr ? "Acheter le livre broché sur Amazon" : "Buy paperback on Amazon")}
             </a>
           </div>
           {book.id.startsWith("ugo-dog-") && <section className="ns-card" style={{marginTop:20,padding:16}}><h3 className="ns-h3">{fr ? "Lire et apprendre avec Ugo" : "Read and learn with Ugo"}</h3><p className="ns-p">{fr ? "Découvrez le cahier de lecture et d’activités en français, pour les enfants de 7 à 10 ans." : "Discover the companion reading and activity workbook in English, for ages 7–10."}</p><a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(book.language)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a><p className="ns-p"><Link href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p></section>}

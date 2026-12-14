@@ -55,7 +55,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/ugo-butterfly-woman.webp",
       summary: "A children's story about an unexpected encounter, curiosity, kindness, courage and respect for elders.",
       themes: "Wonder, kindness, courage and respect",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+and+the+butterfly+woman+book",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H2MQQ65Y",
       author: "Goddy Oguzie",
     },
     {
@@ -68,7 +68,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/ugo-her-pet-dog-flat-2d.webp",
       summary: "A children's story celebrating loyalty, friendship, kindness and the bond between a girl and her dog.",
       themes: "Loyalty, friendship, courage and kindness",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+and+her+pet+dog+book",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H2TS9XWQ",
       author: "Goddy Oguzie",
     },
     {
@@ -81,7 +81,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/ugo-and-her-friend-awa.webp",
       summary: "A children's story about Ugo and her friend Awa, celebrating friendship, kindness and understanding.",
       themes: "Friendship, kindness and understanding",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+and+her+friend+awa",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H45MFMMB",
       author: "Goddy Oguzie",
     },
     {
@@ -94,7 +94,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/trials-of-tarllus-en.webp",
       summary: "A novel exploring the trials, moral choices and consequences that shape Tarllus's journey.",
       themes: "Moral choices, responsibility and human character",
-      amazonSearchUrl: "https://www.amazon.com/s?k=the+trials+of+tarllus+goddy+oguzie",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H9NLFKP4",
       author: "Goddy Oguzie",
     },
     {
@@ -107,7 +107,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/reflections-wayfarer.webp",
       summary: "Thoughtful reflections on life's choices, human values, character and the search for meaning.",
       themes: "Life, character, choices and reflection",
-      amazonSearchUrl: "https://www.amazon.com/s?k=reflections+of+the+wayfarer+goddy+oguzie",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H5BTFR7Z",
       author: "Goddy Oguzie",
     },
   ],
@@ -144,7 +144,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/ugo-femme-papillon.webp",
       summary: "Une histoire pour enfants sur une rencontre inattendue, la curiosité, la bonté, le courage et le respect des anciens.",
       themes: "Émerveillement, bonté, courage et respect",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+et+la+femme-papillon+book",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H2VJ36MR",
       author: "Goddy Oguzie",
     },
     {
@@ -157,7 +157,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/ugo-et-son-petit-chien.webp",
       summary: "Un livre pour enfants sur la fidélité, la vraie amitié, la gentillesse et les liens entre une jeune fille et son chien.",
       themes: "Fidélité, amitié, courage et bonté",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+et+son+petit+chien",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H3HFZ12S",
       author: "Goddy Oguzie",
     },
     {
@@ -170,7 +170,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/ugo-et-son-amie-awa-fr-cover.jpg",
       summary: "Une histoire pour enfants autour d’Ugo et de son amie Awa, célébrant l’amitié, la bonté et la compréhension.",
       themes: "Amitié, bonté et compréhension",
-      amazonSearchUrl: "https://www.amazon.com/s?k=ugo+et+son+amie+awa",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H6SHPMMN",
       author: "Goddy Oguzie",
     },
     {
@@ -183,7 +183,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/trials-of-tarllus-fr.webp",
       summary: "Un roman sur les épreuves, les choix moraux et les conséquences qui façonnent le parcours de Tarllus.",
       themes: "Choix moraux, responsabilité et caractère humain",
-      amazonSearchUrl: "https://www.amazon.com/s?k=les+epreuves+de+tarllus+goddy+oguzie",
+      amazonSearchUrl: "https://www.amazon.fr/dp/B0HB4P9HS1",
       author: "Goddy Oguzie",
     },
     {
@@ -196,7 +196,7 @@ export const publicPublishedBooks: Record<PublicBookLocale, PublicBook[]> = {
       cover: "/images/covers/featured-flat/reflexions-voyageur.webp",
       summary: "Des réflexions sur les choix de la vie, les valeurs humaines, le caractère et la quête de sens.",
       themes: "Vie, caractère, choix et réflexion",
-      amazonSearchUrl: "https://www.amazon.com/s?k=reflexions+d+un+voyageur+goddy+oguzie",
+      amazonSearchUrl: "https://www.amazon.com/dp/B0H5JNJQ7F",
       author: "Goddy Oguzie",
     },
   ],
