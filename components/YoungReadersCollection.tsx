@@ -41,12 +41,12 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
             <a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(locale)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
             <a className={styles.editionLink} href={ugoWorkbookHref(fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
           </> : hasButterflyPreview ? <>
-            {/* Only the approved English preview is available. */}
+            {/* Both approved workbook previews are available. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={appUrl + "/young-readers/ugo-butterfly-en/cover.webp?v=butterfly-v4-20261214"} alt="Ugo and the Butterfly Woman — Reading and Activity Workbook (English)" width={136} height={176} loading="lazy" className={styles.workbookArt}/>
-            <p>{fr ? "Première édition anglaise · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
-            <a className="ns-btn ns-btn-primary" href={appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-butterfly-en"}>{fr ? "Ouvrir l’aperçu du cahier en anglais" : "Open English workbook preview"} →</a>
-            <p>{fr ? "Édition française en préparation." : "French edition in preparation."}</p>
+            <img src={appUrl + (fr ? "/young-readers/ugo-butterfly-fr/cover.webp?v=butterfly-fr-v1-20261215" : "/young-readers/ugo-butterfly-en/cover.webp?v=butterfly-v4-20261214")} alt={fr ? "Ugo et la Femme-Papillon — Cahier de lecture et d’activités" : "Ugo and the Butterfly Woman — Reading and Activity Workbook"} width={136} height={176} loading="lazy" className={styles.workbookArt}/>
+            <p>{fr ? "Première édition française · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
+            <a className="ns-btn ns-btn-primary" href={appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-butterfly-" + locale}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
+            <a className={styles.editionLink} href={appUrl + "/reader-view?lang=" + (fr ? "en" : "fr") + "&youngReaders=ugo-butterfly-" + (fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
           </> : <>
             <div className={styles.provisionalCover} role="img" aria-label={fr ? "Maquette provisoire du cahier, non définitive" : "Provisional workbook cover, not final artwork"}>
               <div className={styles.provisionalBrand}>NextScenes</div>
