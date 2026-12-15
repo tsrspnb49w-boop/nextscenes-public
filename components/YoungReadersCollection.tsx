@@ -71,6 +71,20 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
         </section>
       </article>;
     })}</div>
+    <section id="certificate-conditions" className="ns-card" style={{marginTop:24}} aria-labelledby="certificate-conditions-title">
+      <h2 id="certificate-conditions-title" className="ns-h2">{fr ? "Conditions d’obtention du certificat" : "Certificate eligibility and conditions"}</h2>
+      <p className="ns-p"><strong>{fr ? "La lecture est ouverte à tous ; le certificat se mérite." : "Reading is open to everyone; certification must be earned."}</strong></p>
+      <p className="ns-p">{fr ? "Le certificat officiel NextScenes est réservé aux enfants qui ont terminé le programme complet de lecture et d’activités de quatre semaines. La consultation de l’aperçu public ne suffit pas." : "The official NextScenes certificate is reserved for children who have completed the full four-week reading and activity programme. Reading the public preview alone does not qualify."}</p>
+      <p className="ns-p">{fr ? "Avant toute délivrance, un parent, un enseignant ou un responsable de club de lecture inscrit et habilité devra confirmer que l’enfant :" : "Before a certificate can be issued, a registered and authorised parent, teacher or reading club facilitator must confirm that the child:"}</p>
+      <ul className="ns-p" style={{paddingInlineStart:24}}>
+        <li>{fr ? "a lu ou écouté le livre dans son intégralité ;" : "has read or listened to the entire book;"}</li>
+        <li>{fr ? "a terminé les quatre semaines d’activités du cahier ;" : "has completed all four weeks of workbook activities;"}</li>
+        <li>{fr ? "a participé aux discussions et aux activités prévues ;" : "has participated in the required discussions and activities;"}</li>
+        <li>{fr ? "a démontré une compréhension satisfaisante des enseignements de l’histoire." : "has demonstrated a satisfactory understanding of the story’s lessons."}</li>
+      </ul>
+      <p className="ns-p">{fr ? "Les modèles publics et les certificats vierges figurant dans les aperçus ne constituent pas des certificats officiels valides. Les certificats officiels ne seront pas proposés en téléchargement libre." : "Public samples and blank certificates shown in previews are not valid official certificates. Official certificates will not be available as unrestricted downloads."}</p>
+      <p className="ns-p">{fr ? "Le dispositif de délivrance contrôlée est en préparation. Chaque certificat officiel sera personnalisé et portera un numéro unique permettant de vérifier son authenticité sans divulguer publiquement les données personnelles de l’enfant. Aucun compte enfant ne sera requis." : "Controlled certificate issuance is in preparation. Each official certificate will be personalised and carry a unique number for authenticity verification without publicly disclosing the child’s personal information. No child account will be required."}</p>
+    </section>
     <section className="ns-card" style={{marginTop:24}}><h2 className="ns-h2">{fr ? "Pour les parents et les enseignants" : "For parents and teachers"}</h2><p className="ns-p">{fr ? "Utilisez un cahier séparé pour les activités. Les discussions doivent être encadrées par un adulte de confiance. Encouragez les enfants à expliquer leurs idées avec leurs propres mots." : "Use a separate notebook for activities. Discussions must be guided by a trusted adult. Encourage children to explain their ideas in their own words."}</p></section>
   </div>;
 }
