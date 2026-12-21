@@ -142,6 +142,16 @@ export default function DidieBookPage({ language }: { language: Language }) {
           {t.story.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         </div>
       </section>
+      <section className={styles.storySection} aria-labelledby="didie-review-title">
+        <div className={styles.readingWrap}>
+          <div className={styles.sectionLabel}>{isFrench ? "DANS LA PRESSE" : "IN THE PRESS"}</div>
+          <h2 id="didie-review-title">{isFrench ? "Une critique littéraire dans Eurasia Review" : "A literary review in Eurasia Review"}</h2>
+          <p><strong lang="en">Love, Custom and Colonial Justice: A Review of Goddy Oguzie’s “The Story of Didie”</strong></p>
+          <p>{isFrench ? "Par Kola King · 20 décembre 2026" : "By Kola King · 20 December 2026"}</p>
+          <p>{isFrench ? "La critique est consacrée au roman historique et aux questions d’amour, de coutume et de justice coloniale qu’il soulève." : "The review examines the historical novel through the themes of love, custom and colonial justice."}</p>
+          <a className={styles.storyLink} href="https://www.eurasiareview.com/20122026-love-custom-and-colonial-justice-a-review-of-goddy-oguzies-the-story-of-didie/" target="_blank" rel="noopener noreferrer">{isFrench ? "Lire la critique originale en anglais" : "Read the original review on Eurasia Review"} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
       <section className={styles.themesSection} aria-labelledby="themes-title">
         <div className={styles.wrap}>
           <div className={styles.themesGrid}>
