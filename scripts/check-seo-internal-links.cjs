@@ -100,8 +100,10 @@ console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page c
    const ugo = catalogue.publicPublishedBooks[locale].filter(book => book.id.startsWith("ugo-"));
    assert.equal(ugo.length, 4, "Four Ugo storybook families required");
    const adja = ugo.find(book => book.id.startsWith("ugo-adja-"));
-   assert.equal(adja?.bookLanguage, "en", "Only the English Adja edition is published");
-   assert.equal(adja.amazonSearchUrl, "https://www.amazon.com/dp/B0HX2YZN81");
+   assert.equal(adja?.bookLanguage, locale, "Adja editions must match their catalogue language");
+   assert.equal(adja.amazonSearchUrl, locale === "fr" ? "https://www.amazon.com/dp/B0HX4BVB5P" : "https://www.amazon.com/dp/B0HX2YZN81");
+   assert.equal(adja.title, locale === "fr" ? "Ugo et son amie Adja : La Coupe du samedi" : "Ugo and Her Friend, Adja: The Saturday Cup");
+   assert.equal(adja.cover, locale === "fr" ? "/images/covers/featured-flat/ugo-et-son-amie-adja.webp" : "/images/covers/featured-flat/ugo-and-her-friend-adja.webp");
    assert.equal(ugo.filter(book => book.id.startsWith("ugo-dog-")).length, 1);
    for (const book of ugo) assert(catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].some(other => other.href === book.alternateHref), "Missing alternate edition");
  }
