@@ -18,6 +18,7 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
     <h1 className="ns-h1">{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</h1>
     <p className={styles.intro}>{fr ? "Lis une histoire, découvre de nouveaux mots et poursuis ton aventure avec un cahier d’activités. Partage tes idées avec un adulte de confiance." : "Read a story, discover new words and continue your adventure with an activity workbook. Share your ideas with a trusted adult."}</p>
     <div className={styles.grid}>{books.map(book => {
+      const isAdja = book.id.startsWith("ugo-adja-");
       const hasPreview = book.id.startsWith("ugo-dog-");
       const hasButterflyPreview = book.id.startsWith("ugo-butterfly-");
       const hasAwaPreview = book.id.startsWith("ugo-awa-");
@@ -25,11 +26,12 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
         <div className={styles.story}>
           <Link href={book.href} className={styles.coverLink}><Image src={book.cover} alt={book.title} width={180} height={180} sizes="180px" className={styles.cover}/></Link>
           <h2>{book.title}</h2>
-          <p className={styles.language}>{fr ? "Livre jeunesse · Français" : "Storybook · English"}</p>
+          <p className={styles.language}>{fr ? (book.bookLanguage === "en" ? "Livre jeunesse · Anglais" : "Livre jeunesse · Français") : "Storybook · English"}</p>
           <p className={styles.summary}>{book.summary}</p>
           <div className={styles.actions}>
             <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
-            <Link className={styles.editionLink} href={book.alternateHref}>{fr ? "Voir l’édition anglaise" : "View French edition"} →</Link>
+            <Link className={styles.editionLink} href={book.alternateHref}>{isAdja ? (fr ? "Lire cette présentation en anglais" : "Read this presentation in French") : (fr ? "Voir l’édition anglaise" : "View French edition")} →</Link>
+            {isAdja && <span className={styles.status}>{fr ? "Édition française à paraître" : "French edition forthcoming"}</span>}
           </div>
         </div>
         <section className={styles.workbook} aria-label={(fr ? "Cahier d’activités : " : "Companion workbook: ") + book.title}>

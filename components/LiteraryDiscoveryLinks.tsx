@@ -21,7 +21,7 @@ export function getLiteraryLinks(locale: PublicBookLocale, current: string): Lit
   } else if (current === "first-reads") {
     links = [didie, ...fromCatalogue("a-place-in-the-sun"), catalogue];
   } else if (current.startsWith("ugo-")) {
-    links = ["ugo-butterfly", "ugo-dog", "ugo-awa"].filter(id => id !== current).flatMap(fromCatalogue);
+    links = ["ugo-butterfly", "ugo-dog", "ugo-awa", "ugo-adja"].filter(id => id !== current).flatMap(fromCatalogue);
     links.push(catalogue);
   } else if (["didie", "a-place-in-the-sun", "queen-amina"].includes(current)) {
     links = [didie, ...fromCatalogue("a-place-in-the-sun"), queen].filter(link => link.href !== (current === "queen-amina" ? queen.href : prefix + "/books/" + current));
