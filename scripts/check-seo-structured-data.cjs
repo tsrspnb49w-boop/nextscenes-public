@@ -35,7 +35,7 @@ for (const locale of ["en","fr"]) {
   const cg = schema.publishedCatalogueGraph(locale);
   check(cg,locale,prefix+"/books");
   const items=node(cg,"ItemList").itemListElement;
-  assert.equal(items.length,7);
+  assert.equal(items.length,8);
   assert.deepEqual(items.map(i=>i.url), [seo.absoluteUrl(prefix+"/books/didie"),...Array.from(catalogue.publicPublishedBooks[locale],b=>seo.absoluteUrl(b.href))]);
   const fg=schema.firstReadsCatalogueGraph(locale);
   check(fg,locale,prefix+"/first-reads/books");

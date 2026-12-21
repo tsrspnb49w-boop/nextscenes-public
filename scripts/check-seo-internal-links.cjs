@@ -62,7 +62,7 @@ assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={link.
 assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={writerHref}"), "Writing invitation must be a crawlable anchor");
 console.log("SEO-002 literary links guard passed: " + pages + " page contexts, " + links + " contextual links.");
 
-// SEO-004: all five existing concise-profile titles have localized editorial reading guides.
+// SEO-004: all six concise-profile titles have localized editorial reading guides.
 let guides = 0;
 for (const locale of ["en", "fr"]) {
   const books = catalogue.publicPublishedBooks[locale];
@@ -83,7 +83,7 @@ for (const locale of ["en", "fr"]) {
     guides++;
   }
 }
-assert.equal(guides, 10);
+assert.equal(guides, 12);
 assert(read("components/SeoPublishedBookPages.tsx").includes("book.readingGuide.questions.map"), "Reading guide must be rendered on the public profile");
 for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]) {
   const source = read(file);
@@ -98,7 +98,10 @@ console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page c
  const youngReadersHome = read("components/PublicHomepageV2.tsx");
  for (const locale of ["en", "fr"]) {
    const ugo = catalogue.publicPublishedBooks[locale].filter(book => book.id.startsWith("ugo-"));
-   assert.equal(ugo.length, 3, "Three Ugo storybook families required");
+   assert.equal(ugo.length, 4, "Four Ugo storybook families required");
+   const adja = ugo.find(book => book.id.startsWith("ugo-adja-"));
+   assert.equal(adja?.bookLanguage, "en", "Only the English Adja edition is published");
+   assert.equal(adja.amazonSearchUrl, "https://www.amazon.com/dp/B0HX2YZN81");
    assert.equal(ugo.filter(book => book.id.startsWith("ugo-dog-")).length, 1);
    for (const book of ugo) assert(catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].some(other => other.href === book.alternateHref), "Missing alternate edition");
  }

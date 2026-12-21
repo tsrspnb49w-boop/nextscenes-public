@@ -3,12 +3,12 @@ const assert = require("node:assert/strict");
 const origin = process.env.LITERARY_TEST_ORIGIN || "http://localhost:3100";
 const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.nextscenes.org").replace(/\/+$/, "");
 const routes = [];
-const en = ["a-place-in-the-sun","ugo-and-the-butterfly-woman","ugo-and-her-pet-dog","ugo-and-her-friend-awa","the-trials-of-tarllus","reflections-of-the-wayfarer"];
-const fr = ["a-place-in-the-sun","ugo-et-la-femme-papillon","ugo-et-son-petit-chien","ugo-et-son-amie-awa","les-epreuves-de-tarllus","reflexions-dun-voyageur"];
+const en = ["a-place-in-the-sun","ugo-and-the-butterfly-woman","ugo-and-her-pet-dog","ugo-and-her-friend-awa","ugo-and-her-friend-adja","the-trials-of-tarllus","reflections-of-the-wayfarer"];
+const fr = ["a-place-in-the-sun","ugo-et-la-femme-papillon","ugo-et-son-petit-chien","ugo-et-son-amie-awa","ugo-and-her-friend-adja","les-epreuves-de-tarllus","reflexions-dun-voyageur"];
 for (const locale of ["en","fr"]) {
   const p = locale === "fr" ? "/fr" : "";
-  routes.push({path:p||"/",locale,type:"home"},{path:p+"/books",locale,type:"catalogue",count:7},{path:p+"/first-reads/books",locale,type:"catalogue",count:1});
-  for (const slug of locale==="en"?en:fr) routes.push({path:p+"/books/"+slug,locale,type:"book",bookLocale:slug==="a-place-in-the-sun"?"en":locale,bookPath:slug==="a-place-in-the-sun"?"/books/"+slug:p+"/books/"+slug,author:slug==="a-place-in-the-sun"?"Kola King":"Goddy Oguzie"});
+  routes.push({path:p||"/",locale,type:"home"},{path:p+"/books",locale,type:"catalogue",count:8},{path:p+"/first-reads/books",locale,type:"catalogue",count:1});
+  for (const slug of locale==="en"?en:fr) routes.push({path:p+"/books/"+slug,locale,type:"book",bookLocale:["a-place-in-the-sun","ugo-and-her-friend-adja"].includes(slug)?"en":locale,bookPath:["a-place-in-the-sun","ugo-and-her-friend-adja"].includes(slug)?"/books/"+slug:p+"/books/"+slug,author:slug==="a-place-in-the-sun"?"Kola King":"Goddy Oguzie"});
   routes.push({path:p+"/books/didie",locale,type:"book",bookLocale:"en",bookPath:"/books/didie",author:"Goddy Oguzie"},
     {path:p+"/first-reads/books/queen-amina",locale,type:"book",bookLocale:"en",bookPath:"/first-reads/books/queen-amina",author:"Kola King"});
 }
