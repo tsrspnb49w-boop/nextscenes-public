@@ -25,13 +25,12 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
       return <article key={book.id} className={styles.family}>
         <div className={styles.story}>
           <Link href={book.href} className={styles.coverLink}><Image src={book.cover} alt={book.title} width={180} height={180} sizes="180px" className={styles.cover}/></Link>
-          <h2>{book.title}</h2>
+          <h2>{isAdja ? (fr ? "Ugo et son amie Adja" : "Ugo and Her Friend, Adja") : book.title}</h2>
           <p className={styles.language}>{fr ? (book.bookLanguage === "en" ? "Livre jeunesse · Anglais" : "Livre jeunesse · Français") : "Storybook · English"}</p>
-          <p className={styles.summary}>{book.summary}</p>
+          <p className={isAdja ? `${styles.summary} ${styles.adjaSummary}` : styles.summary}>{isAdja ? (fr ? "Une histoire de football, d’amitié et de fair-play, qui célèbre l’honnêteté et le respect." : "A football story about friendship, honesty, responsibility and respect for others.") : book.summary}</p>
           <div className={styles.actions}>
             <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
-            <Link className={styles.editionLink} href={book.alternateHref}>{isAdja ? (fr ? "Lire cette présentation en anglais" : "Read this presentation in French") : (fr ? "Voir l’édition anglaise" : "View French edition")} →</Link>
-            {isAdja && <a className={styles.editionLink} href="https://www.amazon.com/dp/B0HX4BVB5P">{fr ? "Édition française sur Amazon" : "French edition on Amazon"} →</a>}
+            <Link className={styles.editionLink} href={book.alternateHref}>{fr ? "Voir l’édition anglaise" : "View French edition"} →</Link>
           </div>
         </div>
         <section className={styles.workbook} aria-label={(fr ? "Cahier d’activités : " : "Companion workbook: ") + book.title}>

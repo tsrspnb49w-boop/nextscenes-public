@@ -43,3 +43,6 @@
   .family{--workbook-width:125px;--workbook-art:75px}
   :global([lang="fr"]) .family{--workbook-art:61px}
 }
+
+/* Keep the Adja catalogue teaser at the same three-line maximum as the other cards. */
+.adjaSummary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
