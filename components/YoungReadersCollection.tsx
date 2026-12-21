@@ -31,7 +31,7 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
           <div className={styles.actions}>
             <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
             <Link className={styles.editionLink} href={book.alternateHref}>{isAdja ? (fr ? "Lire cette présentation en anglais" : "Read this presentation in French") : (fr ? "Voir l’édition anglaise" : "View French edition")} →</Link>
-            {isAdja && <span className={styles.status}>{fr ? "Édition française à paraître" : "French edition forthcoming"}</span>}
+            {isAdja && <a className={styles.editionLink} href="https://www.amazon.com/dp/B0HX4BVB5P">{fr ? "Édition française sur Amazon" : "French edition on Amazon"} →</a>}
           </div>
         </div>
         <section className={styles.workbook} aria-label={(fr ? "Cahier d’activités : " : "Companion workbook: ") + book.title}>
@@ -57,6 +57,13 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
             <p>{fr ? "Première édition française · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
             <a className="ns-btn ns-btn-primary" href={appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-awa-" + locale}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
             <a className={styles.editionLink} href={appUrl + "/reader-view?lang=" + (fr ? "en" : "fr") + "&youngReaders=ugo-awa-" + (fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
+          </> : isAdja ? <>
+            {/* Approved bilingual 20-page public previews only. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={appUrl + "/young-readers/ugo-adja-" + locale + "/cover.webp?v=adja-v1-20261221"} alt={fr ? "Ugo et son amie Adja — Cahier de lecture et d’activités" : "Ugo and Her Friend, Adja — Reading and Activity Workbook"} width={136} height={176} loading="lazy" className={styles.workbookArt}/>
+            <p>{fr ? "Première édition française · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
+            <a className="ns-btn ns-btn-primary" href={appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-adja-" + locale}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
+            <a className={styles.editionLink} href={appUrl + "/reader-view?lang=" + (fr ? "en" : "fr") + "&youngReaders=ugo-adja-" + (fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
           </> : <>
             <div className={styles.provisionalCover} role="img" aria-label={fr ? "Maquette provisoire du cahier, non définitive" : "Provisional workbook cover, not final artwork"}>
               <div className={styles.provisionalBrand}>NextScenes</div>
