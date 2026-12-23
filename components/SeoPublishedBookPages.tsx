@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LiteraryTrailer from "./LiteraryTrailer";
 import APlaceInTheSunBookPage from "./APlaceInTheSunBookPage";
 import Link from "next/link";
 import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
@@ -117,7 +118,8 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
               <p className="ns-p">{book.authorBio}</p>
             </section>
           ) : null}
-          <div className="ns-actions" style={{ justifyContent: "flex-start" }}>
+          {(book.id === "ugo-adja-en" || book.id === "ugo-adja-fr") && <LiteraryTrailer locale={book.language} />}
+          <div id={book.id.startsWith("ugo-adja-") ? "discover-adja-book" : undefined} className="ns-actions" style={{ justifyContent: "flex-start", ...(book.id.startsWith("ugo-adja-") ? { scrollMarginTop: 150 } : {}) }}>
             <a className="ns-btn ns-btn-primary" href={book.amazonSearchUrl} target="_blank" rel="noopener noreferrer">
               {(book.id.startsWith("a-place-in-the-sun") || book.id.startsWith("ugo-adja-"))
                 ? (fr ? "Voir le livre sur Amazon" : "View paperback on Amazon")
