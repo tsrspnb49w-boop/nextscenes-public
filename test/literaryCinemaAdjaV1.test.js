@@ -26,3 +26,16 @@ test("playback must be visitor initiated, same-origin and captioned", () => {
     assert.match(read("public/literary-cinema/ugo-adja-" + locale + ".vtt"), /^WEBVTT\n/);
   }
 });
+
+test("both bilingual catalogue entry points lead to the featured cinema section", () => {
+  const youngReaders = read("components/YoungReadersCollection.tsx");
+  assert.match(profile, /book\.href \+ "#literary-cinema"/);
+  assert.match(youngReaders, /isAdja && <Link[^>]+book\.href \+ "#literary-cinema"/);
+  assert.match(trailer, /id="literary-cinema"/);
+  assert.match(profile, /<LiteraryTrailer locale=\{book\.language\} \/>\}\s*<div className="ns-grid-3">/);
+  for (const locale of ["en", "fr"]) {
+    const poster = fs.readFileSync(path.join(__dirname, "..", "public", "literary-cinema", "ugo-adja-" + locale + ".jpg"));
+    assert.equal(poster.subarray(0, 2).toString("hex"), "ffd8");
+    assert.ok(poster.length < 150000);
+  }
+});

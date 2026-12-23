@@ -1,0 +1,19 @@
+.cinema{margin:12px 0 24px;padding:clamp(16px,2vw,24px);border:1px solid #bd9a55;border-radius:16px;background:linear-gradient(115deg,#103d30,#185440);color:#fffdf5;box-shadow:0 8px 22px #123d3026;scroll-margin-top:140px}
+.feature{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+.poster{position:relative;flex:0 0 clamp(120px,20vw,190px);max-width:100%;padding:0;border:1px solid #e2c77e;border-radius:10px;overflow:hidden;cursor:pointer;background:#123b30;line-height:0}
+.poster img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.play{position:absolute;bottom:9px;left:9px;display:grid;place-items:center;width:40px;height:40px;border:1px solid #f7e2ad;border-radius:50%;background:#113b30e6;color:#fff;font-size:19px;line-height:1}
+.copy{min-width:0}
+.heading{font-family:Georgia,serif;font-size:clamp(25px,3.2vw,36px);line-height:1.15;color:#ffe5a4;margin:0 0 8px}
+.invitation{font-size:clamp(16px,2vw,19px);color:#fffdf5;margin:0 0 16px}
+.watch,.trailerLink{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;border:1px solid #c7a352;border-radius:999px;padding:10px 16px;background:#ffe0a0;color:#173e30!important;font:inherit;font-weight:750;line-height:1.3;text-decoration:none!important;cursor:pointer;text-align:center;max-width:100%}
+.watch:hover,.trailerLink:hover{background:#fff0c7;border-color:#967230}
+.watch:focus-visible,.poster:focus-visible,.trailerLink:focus-visible,.textLink:focus-visible{outline:3px solid #b88a3e;outline-offset:4px}
+.disclosure{margin:9px 0 0;font-size:13px;line-height:1.4;color:#e0e9dc}
+.player{margin-top:20px;padding-top:20px;border-top:1px solid #ffffff30;text-align:center}
+.video{display:block;width:100%;max-width:480px;aspect-ratio:1;border-radius:8px;background:#142e25;margin:0 auto}
+.error{color:#fff5d9}
+.return{margin:16px 0 0}
+.textLink{font-weight:650;text-decoration:underline!important;text-underline-offset:3px}
+.cardActions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+@media(max-width:520px){.feature{flex-direction:column;align-items:flex-start;gap:14px}.poster{flex:none;width:min(100%,190px)}.cinema{scroll-margin-top:120px}}
