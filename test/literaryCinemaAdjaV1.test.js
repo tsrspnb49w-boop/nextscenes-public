@@ -39,3 +39,17 @@ test("both bilingual catalogue entry points lead to the featured cinema section"
     assert.ok(poster.length < 150000);
   }
 });
+
+test("sharing is localized, private by default and deep-links to the book rather than the media file", () => {
+  const share = read("components/LiteraryTrailerShare.tsx");
+  assert.match(trailer, /<LiteraryTrailerShare locale=\{locale\}>/);
+  assert.match(share, /\/books\/ugo-and-her-friend-adja#literary-cinema/);
+  assert.match(share, /\/fr\/books\/ugo-and-her-friend-adja#literary-cinema/);
+  assert.match(share, /new URL\(copy.path, window.location.origin\)/);
+  assert.match(share, /\{shareUrl && \(/);
+  assert.match(share, /navigator.clipboard.writeText\(shareUrl\)/);
+  assert.equal((share.match(/rel="noopener noreferrer"/g) || []).length, 3);
+  assert.doesNotMatch(share, /<script|<iframe|fetch\(|localStorage|sessionStorage|\.mp4/i);
+  assert.match(read("app/books/[slug]/page.tsx"), /ugo-adja-en" \? "\/literary-cinema\/ugo-adja-en.jpg" : book.cover/);
+  assert.match(read("app/fr/books/[slug]/page.tsx"), /ugo-adja-fr" \? "\/literary-cinema\/ugo-adja-fr.jpg" : book.cover/);
+});

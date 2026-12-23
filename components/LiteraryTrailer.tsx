@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import styles from "./LiteraryTrailer.module.css";
+import LiteraryTrailerShare from "./LiteraryTrailerShare";
 
 const trailers = {
   en: {
@@ -50,9 +51,11 @@ export default function LiteraryTrailer({ locale }: { locale: "en" | "fr" }) {
         <div className={styles.copy}>
           <h2 id="literary-trailer-title" className={styles.heading}>{copy.heading}</h2>
           <p className={styles.invitation}>{copy.invitation}</p>
+          <LiteraryTrailerShare locale={locale}>
           <button type="button" className={styles.watch} aria-expanded={open} aria-controls="literary-trailer-player" onClick={() => { setFailed(false); setOpen(value => !value); }}>
             {open ? copy.close : <>▶ {copy.watch}</>}
           </button>
+          </LiteraryTrailerShare>
           <p className={styles.disclosure}>{copy.disclosure}</p>
         </div>
       </div>
