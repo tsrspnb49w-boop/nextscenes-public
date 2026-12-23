@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: book.title + " de " + book.author + " | " + (book.readingGuide?.category || "Livre publié") + " | NextScenes",
     description: publishedBookSearchDescription(book),
     path: book.href,
-    image: book.cover,
+    image: book.id === "ugo-adja-fr" ? "/literary-cinema/ugo-adja-fr.jpg" : book.cover,
     locale: "fr",
     languages: { en: book.alternateHref, fr: book.href },
   });

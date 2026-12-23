@@ -1,4 +1,6 @@
 import Image from "next/image";
+import LiteraryTrailer from "./LiteraryTrailer";
+import cinemaStyles from "./LiteraryTrailer.module.css";
 import APlaceInTheSunBookPage from "./APlaceInTheSunBookPage";
 import Link from "next/link";
 import LiteraryDiscoveryLinks from "./LiteraryDiscoveryLinks";
@@ -35,7 +37,7 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
             ? "Roman historique sur l’amour, la tradition et la justice dans le Nigeria du début du XXe siècle. Édition publiée en anglais uniquement."
             : "An English-language historical novel about love, tradition and justice in early twentieth-century Nigeria."}</p>
           <p className="ns-p">{fr ? "Auteur : Goddy Oguzie · Langue : anglais" : "Author: Goddy Oguzie · Language: English"}</p>
-          <Link href={didieHref}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
+          <Link className={cinemaStyles.textLink} href={didieHref}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
         </article>
         {books.map((book, index) => (
           <article key={book.id} id={book.id.startsWith("ugo-butterfly-") ? "children-books" : undefined} style={book.id.startsWith("ugo-butterfly-") ? { scrollMarginTop: 150 } : undefined} className="ns-card">
@@ -46,14 +48,17 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
             {book.readingGuide && <p className="ns-p" style={{ fontSize: 13, fontWeight: 650, color: "#386c51" }}>{book.readingGuide.category}</p>}
             <p className="ns-p">{book.summary}</p>
             <p className="ns-p">{fr ? "Auteur : " : "Author: "}{book.author} · {fr ? "Langue : " : "Language: "}{(book.bookLanguage || book.language) === "fr" ? (fr ? "français" : "French") : (fr ? "anglais" : "English")}</p>
-            <Link href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
+            <div className={cinemaStyles.cardActions}>
+              <Link className={cinemaStyles.textLink} href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"}</Link>
+              {(book.id === "ugo-adja-en" || book.id === "ugo-adja-fr") && <Link className={cinemaStyles.trailerLink} href={book.href + "#literary-cinema"}>▶ {fr ? "Voir la bande-annonce" : "Watch trailer"}</Link>}
+            </div>
           </article>
         ))}
       </div>
       <LiteraryDiscoveryLinks locale={locale} current="catalogue" />
       <p className="ns-p">
         {fr ? "Vous écrivez également ? " : "Writing a book of your own? "}
-        <Link href={fr ? "/fr/auteurs" : "/writers"}>
+        <Link className={cinemaStyles.textLink} href={fr ? "/fr/auteurs" : "/writers"}>
           {fr ? "Découvrez l’espace d’écriture NextScenes." : "Discover the NextScenes writing workspace."}
         </Link>
       </p>
@@ -75,8 +80,9 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
   return (
     <div className="ns-page ns-compact" lang={book.language}>
       <LiteraryJsonLd data={bookData} />
-      <p className="ns-p"><Link href={fr ? "/fr/books" : "/books"}>{fr ? "Livres publiés" : "Published books"}</Link></p>
+      <p className="ns-p"><Link className={cinemaStyles.textLink} href={fr ? "/fr/books" : "/books"}>{fr ? "Livres publiés" : "Published books"}</Link></p>
       <h1 className="ns-h1" style={{ fontSize: "clamp(25px, 3vw, 30px)" }}>{book.title}</h1>
+      {(book.id === "ugo-adja-en" || book.id === "ugo-adja-fr") && <LiteraryTrailer locale={book.language} />}
       <div className="ns-grid-3">
         <div className="ns-card">
           <Image
@@ -117,24 +123,24 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
               <p className="ns-p">{book.authorBio}</p>
             </section>
           ) : null}
-          <div className="ns-actions" style={{ justifyContent: "flex-start" }}>
+          <div id={book.id.startsWith("ugo-adja-") ? "discover-adja-book" : undefined} className="ns-actions" style={{ justifyContent: "flex-start", ...(book.id.startsWith("ugo-adja-") ? { scrollMarginTop: 150 } : {}) }}>
             <a className="ns-btn ns-btn-primary" href={book.amazonSearchUrl} target="_blank" rel="noopener noreferrer">
               {(book.id.startsWith("a-place-in-the-sun") || book.id.startsWith("ugo-adja-"))
                 ? (fr ? "Voir le livre sur Amazon" : "View paperback on Amazon")
                 : (fr ? "Acheter le livre broché sur Amazon" : "Buy paperback on Amazon")}
             </a>
           </div>
-          {book.id.startsWith("ugo-dog-") && <section className="ns-card" style={{marginTop:20,padding:16}}><h3 className="ns-h3">{fr ? "Lire et apprendre avec Ugo" : "Read and learn with Ugo"}</h3><p className="ns-p">{fr ? "Découvrez le cahier de lecture et d’activités en français, pour les enfants de 7 à 10 ans." : "Discover the companion reading and activity workbook in English, for ages 7–10."}</p><a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(book.language)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a><p className="ns-p"><Link href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p></section>}
-          {book.id.startsWith("ugo-adja-") && <p className="ns-p">{fr ? "Les deux cahiers de lecture et d’activités sont disponibles en aperçu." : "Both companion reading and activity workbooks are available to preview."} <Link href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p>}
+          {book.id.startsWith("ugo-dog-") && <section className="ns-card" style={{marginTop:20,padding:16}}><h3 className="ns-h3">{fr ? "Lire et apprendre avec Ugo" : "Read and learn with Ugo"}</h3><p className="ns-p">{fr ? "Découvrez le cahier de lecture et d’activités en français, pour les enfants de 7 à 10 ans." : "Discover the companion reading and activity workbook in English, for ages 7–10."}</p><a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(book.language)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a><p className="ns-p"><Link className={cinemaStyles.textLink} href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p></section>}
+          {book.id.startsWith("ugo-adja-") && <p className="ns-p">{fr ? "Les deux cahiers de lecture et d’activités sont disponibles en aperçu." : "Both companion reading and activity workbooks are available to preview."} <Link className={cinemaStyles.textLink} href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p>}
           <p className="ns-p" style={{ marginTop: 16 }}>
-            <Link href={book.alternateHref}>
+            <Link className={cinemaStyles.textLink} href={book.alternateHref}>
               {book.bookLanguage === "en" && book.id.startsWith("a-place-in-the-sun")
                 ? (fr ? "Lire cette présentation en anglais" : "Read this presentation in French")
                 : (fr ? "Voir l’édition en anglais" : "View the French edition")}
             </Link>
           </p>
           <p className="ns-p">
-            <Link href={fr ? "/fr/books" : "/books"}>{fr ? "Tous les livres publiés" : "Browse all published books"}</Link>
+            <Link className={cinemaStyles.textLink} href={fr ? "/fr/books" : "/books"}>{fr ? "Tous les livres publiés" : "Browse all published books"}</Link>
           </p>
         </div>
       </div>

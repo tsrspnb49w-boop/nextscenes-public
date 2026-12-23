@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { publicPublishedBooks, type PublicBookLocale } from "@/app/lib/seoPublishedBooks";
 import styles from "./YoungReadersCollection.module.css";
+import cinemaStyles from "./LiteraryTrailer.module.css";
 
 const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://app.nextscenes.org").replace(/\/+$/, "");
 export function ugoWorkbookHref(locale: PublicBookLocale) {
@@ -29,7 +30,10 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
           <p className={styles.language}>{fr ? (book.bookLanguage === "en" ? "Livre jeunesse · Anglais" : "Livre jeunesse · Français") : "Storybook · English"}</p>
           <p className={isAdja ? `${styles.summary} ${styles.adjaSummary}` : styles.summary}>{isAdja ? (fr ? "Une histoire de football, d’amitié et de fair-play, qui célèbre l’honnêteté et le respect." : "A football story about friendship, honesty, responsibility and respect for others.") : book.summary}</p>
           <div className={styles.actions}>
-            <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
+            <div className={cinemaStyles.cardActions}>
+              <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
+              {isAdja && <Link className={cinemaStyles.trailerLink} href={book.href + "#literary-cinema"}>▶ {fr ? "Voir la bande-annonce" : "Watch trailer"}</Link>}
+            </div>
             <Link className={styles.editionLink} href={book.alternateHref}>{fr ? "Voir l’édition anglaise" : "View French edition"} →</Link>
           </div>
         </div>
