@@ -401,7 +401,7 @@ export default function PublicHomepageV2({language, stories, mystery, mysteryHre
               <span className={styles.didieEdition}>
                 {language === "fr" ? "Par Kola King" : "By Kola King"}
               </span>
-              <LiteraryEvaluationPending language={language} storyId={queenAminaPublicStoryId()} />
+              <LiteraryEvaluationPending language={language} storyId={queenAminaPublicStoryId()} fiveStars />
               <div className={styles.firstReadsDiscoveryLinks}>
                 <Link href={language === "fr" ? "/fr/first-reads/books/queen-amina" : "/first-reads/books/queen-amina"} className={styles.firstReadsDiscoverLink}>{language === "fr" ? "Découvrir le roman" : "Discover the novel"} <span aria-hidden="true">→</span></Link>
                 <Link href={language === "fr" ? "/fr/first-reads/explore" : "/first-reads/explore"}

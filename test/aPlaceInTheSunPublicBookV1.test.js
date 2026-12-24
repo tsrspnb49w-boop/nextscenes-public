@@ -17,7 +17,9 @@ test("Kola King has distinct EN and FR book presentations for an English-languag
   assert.match(books, /href: "\/books\/a-place-in-the-sun"/);
   assert.match(books, /href: "\/fr\/books\/a-place-in-the-sun"/);
   assert.equal((books.match(/author: "Kola King"/g) || []).length, 2);
-  assert.equal((books.match(/bookLanguage: "en"/g) || []).length, 2);
+  // Check this specific book in both locale records; other English titles may coexist.
+  assert.match(books, /id: "a-place-in-the-sun-en",\s+title: "A Place in the Sun",\s+language: "en",\s+bookLanguage: "en"/);
+  assert.match(books, /id: "a-place-in-the-sun-fr",\s+title: "A Place in the Sun",\s+language: "fr",\s+bookLanguage: "en"/);
   assert.equal((books.match(/isbn: "9798140593759"/g) || []).length, 2);
   assert.match(books, /restitution du prix de la fiancée/);
   assert.doesNotMatch(books, /Verity Publishers|9781928348320/);
