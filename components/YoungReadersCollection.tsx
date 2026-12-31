@@ -20,6 +20,7 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
     <p className={styles.intro}>{fr ? "Lis une histoire, découvre de nouveaux mots et poursuis ton aventure avec un cahier d’activités. Partage tes idées avec un adulte de confiance." : "Read a story, discover new words and continue your adventure with an activity workbook. Share your ideas with a trusted adult."}</p>
     <div className={styles.grid}>{books.map(book => {
       const isAdja = book.id.startsWith("ugo-adja-");
+      const isBirthdays = book.id.startsWith("ugo-birthdays-");
       const hasPreview = book.id.startsWith("ugo-dog-");
       const hasButterflyPreview = book.id.startsWith("ugo-butterfly-");
       const hasAwaPreview = book.id.startsWith("ugo-awa-");
@@ -28,7 +29,7 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
           <Link href={book.href} className={styles.coverLink}><Image src={book.cover} alt={book.title} width={180} height={180} sizes="180px" className={styles.cover}/></Link>
           <h2>{isAdja ? (fr ? "Ugo et son amie Adja" : "Ugo and Her Friend, Adja") : book.title}</h2>
           <p className={styles.language}>{fr ? (book.bookLanguage === "en" ? "Livre jeunesse · Anglais" : "Livre jeunesse · Français") : "Storybook · English"}</p>
-          <p className={isAdja ? `${styles.summary} ${styles.adjaSummary}` : styles.summary}>{isAdja ? (fr ? "Une histoire de football, d’amitié et de fair-play, qui célèbre l’honnêteté et le respect." : "A football story about friendship, honesty, responsibility and respect for others.") : book.summary}</p>
+          <p className={isAdja || isBirthdays ? `${styles.summary} ${styles.adjaSummary}` : styles.summary}>{isAdja ? (fr ? "Une histoire de football, d’amitié et de fair-play, qui célèbre l’honnêteté et le respect." : "A football story about friendship, honesty, responsibility and respect for others.") : isBirthdays ? (fr ? "Deux anniversaires, une journée de partage, d’amitié et de générosité." : "Two birthdays, one day of friendship, kindness and generosity.") : book.summary}</p>
           <div className={styles.actions}>
             <div className={cinemaStyles.cardActions}>
               <Link className="ns-btn ns-btn-primary" href={book.href}>{fr ? "Découvrir le livre" : "Discover the book"} →</Link>
@@ -67,6 +68,9 @@ export default function YoungReadersCollection({locale}: {locale: PublicBookLoca
             <p>{fr ? "Première édition française · 7–10 ans" : "English First Edition · Ages 7–10"}</p>
             <a className="ns-btn ns-btn-primary" href={appUrl + "/reader-view?lang=" + locale + "&youngReaders=ugo-adja-" + locale}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a>
             <a className={styles.editionLink} href={appUrl + "/reader-view?lang=" + (fr ? "en" : "fr") + "&youngReaders=ugo-adja-" + (fr ? "en" : "fr")}>{fr ? "Voir le cahier en anglais" : "View French workbook"} →</a>
+          </> : isBirthdays ? <>
+            <span className={styles.status}>{fr ? "Non encore disponible" : "Not yet available"}</span>
+            <p>{fr ? "Les cahiers seront annoncés lorsqu’ils seront prêts." : "Companion workbooks will be announced when ready."}</p>
           </> : <>
             <div className={styles.provisionalCover} role="img" aria-label={fr ? "Maquette provisoire du cahier, non définitive" : "Provisional workbook cover, not final artwork"}>
               <div className={styles.provisionalBrand}>NextScenes</div>
