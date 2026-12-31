@@ -35,6 +35,7 @@ const ROUTE_PAIRS: Array<[string, string]> = [
   ["/books/ugo-and-the-butterfly-woman", "/fr/books/ugo-et-la-femme-papillon"],
   ["/books/ugo-and-her-pet-dog", "/fr/books/ugo-et-son-petit-chien"],
   ["/books/ugo-and-her-friend-awa", "/fr/books/ugo-et-son-amie-awa"],
+  ["/books/ugo-and-her-friends-two-birthdays", "/fr/books/ugo-et-ses-amis-deux-anniversaires"],
   ["/books/the-trials-of-tarllus", "/fr/books/les-epreuves-de-tarllus"],
   ["/books/reflections-of-the-wayfarer", "/fr/books/reflexions-dun-voyageur"],
 
