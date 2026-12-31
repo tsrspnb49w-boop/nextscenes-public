@@ -42,7 +42,7 @@ export function SeoPublishedBooksIndex({ locale }: { locale: PublicBookLocale })
         {books.map((book, index) => (
           <article key={book.id} id={book.id.startsWith("ugo-butterfly-") ? "children-books" : undefined} style={book.id.startsWith("ugo-butterfly-") ? { scrollMarginTop: 150 } : undefined} className="ns-card">
             <Link href={book.href} aria-label={(fr ? "Découvrir " : "Discover ") + book.title}>
-              <Image src={book.cover} alt={book.title + " book cover"} width={180} height={(book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-")) ? 180 : 250} sizes="145px" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} style={{ width: 145, height: 202, objectFit: (book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-")) ? "contain" : "cover" }} />
+              <Image src={book.cover} alt={book.title + " book cover"} width={180} height={(book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-") || book.id.startsWith("ugo-birthdays-")) ? 180 : 250} sizes="145px" loading={index < 2 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "auto"} style={{ width: 145, height: 202, objectFit: (book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-") || book.id.startsWith("ugo-birthdays-")) ? "contain" : "cover" }} />
             </Link>
             <h2 className="ns-h3"><Link href={book.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{book.title}</Link></h2>
             {book.readingGuide && <p className="ns-p" style={{ fontSize: 13, fontWeight: 650, color: "#386c51" }}>{book.readingGuide.category}</p>}
@@ -89,7 +89,7 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
             src={book.cover}
             alt={book.title + " cover"}
             width={300}
-            height={(book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-")) ? 300 : 420}
+            height={(book.id === "ugo-dog-en" || book.id.startsWith("ugo-adja-") || book.id.startsWith("ugo-birthdays-")) ? 300 : 420}
             sizes="(max-width: 640px) 75vw, 300px"
             priority
             style={{ width: "100%", height: "auto", maxWidth: 300, borderRadius: 7, margin: "0 auto" }}
@@ -125,13 +125,14 @@ export function SeoPublishedBookProfile({ book }: { book: PublicBook }) {
           ) : null}
           <div id={book.id.startsWith("ugo-adja-") ? "discover-adja-book" : undefined} className="ns-actions" style={{ justifyContent: "flex-start", ...(book.id.startsWith("ugo-adja-") ? { scrollMarginTop: 150 } : {}) }}>
             <a className="ns-btn ns-btn-primary" href={book.amazonSearchUrl} target="_blank" rel="noopener noreferrer">
-              {(book.id.startsWith("a-place-in-the-sun") || book.id.startsWith("ugo-adja-"))
+              {(book.id.startsWith("a-place-in-the-sun") || book.id.startsWith("ugo-adja-") || book.id.startsWith("ugo-birthdays-"))
                 ? (fr ? "Voir le livre sur Amazon" : "View paperback on Amazon")
                 : (fr ? "Acheter le livre broché sur Amazon" : "Buy paperback on Amazon")}
             </a>
           </div>
           {book.id.startsWith("ugo-dog-") && <section className="ns-card" style={{marginTop:20,padding:16}}><h3 className="ns-h3">{fr ? "Lire et apprendre avec Ugo" : "Read and learn with Ugo"}</h3><p className="ns-p">{fr ? "Découvrez le cahier de lecture et d’activités en français, pour les enfants de 7 à 10 ans." : "Discover the companion reading and activity workbook in English, for ages 7–10."}</p><a className="ns-btn ns-btn-primary" href={ugoWorkbookHref(book.language)}>{fr ? "Ouvrir le cahier en français" : "Open English workbook preview"} →</a><p className="ns-p"><Link className={cinemaStyles.textLink} href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p></section>}
           {book.id.startsWith("ugo-adja-") && <p className="ns-p">{fr ? "Les deux cahiers de lecture et d’activités sont disponibles en aperçu." : "Both companion reading and activity workbooks are available to preview."} <Link className={cinemaStyles.textLink} href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p>}
+          {book.id.startsWith("ugo-birthdays-") && <p className="ns-p">{fr ? "Cahiers d’activités non encore disponibles." : "Companion workbooks are not yet available."} <Link className={cinemaStyles.textLink} href={fr ? "/fr/jeunes-lecteurs" : "/young-readers"}>{fr ? "Collection Jeunes Lecteurs" : "Young Readers Collection"}</Link></p>}
           <p className="ns-p" style={{ marginTop: 16 }}>
             <Link className={cinemaStyles.textLink} href={book.alternateHref}>
               {book.bookLanguage === "en" && book.id.startsWith("a-place-in-the-sun")
