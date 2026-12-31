@@ -16,6 +16,31 @@ function load(rel, imports = {}) {
   return exports;
 }
 const catalogue = load("app/lib/seoPublishedBooks.ts");
+// Exercise the actual header locale helpers against every published edition.
+// A dedicated book-page link is not enough if the global language switch is wrong.
+const navSource = read("components/SiteNav.tsx");
+const helperStart = navSource.indexOf("function normalizePath(");
+const helperEnd = navSource.indexOf("export default function SiteNav(");
+assert(helperStart >= 0 && helperEnd > helperStart, "SiteNav locale helpers missing");
+const navCode = ts.transpileModule(navSource.slice(helperStart, helperEnd), {
+  compilerOptions: { target: ts.ScriptTarget.ES2020 },
+}).outputText;
+const navRoutes = vm.runInNewContext(navCode + "\n({toEnglishPath,toFrenchPath});", {}, { filename: "SiteNav-locale-helpers" });
+let editionRoutes = 0;
+for (const locale of ["en", "fr"]) {
+  for (const book of catalogue.publicPublishedBooks[locale]) {
+    const other = catalogue.publicPublishedBooks[locale === "en" ? "fr" : "en"].find(item => item.href === book.alternateHref);
+    assert(other && other.alternateHref === book.href, "Missing reciprocal edition: " + book.id);
+    const switchLanguage = locale === "en" ? navRoutes.toFrenchPath : navRoutes.toEnglishPath;
+    assert.equal(switchLanguage(book.href), book.alternateHref, "Header language menu routes to wrong edition: " + book.id);
+    assert.equal(switchLanguage(book.href + "/"), book.alternateHref, "Header language menu mishandles trailing slash: " + book.id);
+    editionRoutes++;
+  }
+}
+assert.equal(navRoutes.toFrenchPath("/books/didie"), "/fr/books/didie");
+assert.equal(navRoutes.toEnglishPath("/fr/books/didie"), "/books/didie");
+console.log("Published edition language-menu guard passed: " + (editionRoutes + 2) + " reciprocal route checks.");
+
 const { getLiteraryLinks, getLiteraryWriterHref } = load("components/LiteraryDiscoveryLinks.tsx", {
   "next/link": {}, "next/image": {}, "react/jsx-runtime": {}, "@/app/lib/seoPublishedBooks": catalogue,
 });

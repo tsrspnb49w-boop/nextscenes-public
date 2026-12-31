@@ -38,7 +38,7 @@ test("reject unknown, duplicated and personal campaign labels; staging sends not
  }
 });
 
-test("public navigation does not probe sessions; bilingual app destination is unchanged",()=>{const nav=readFileSync("components/SiteNav.tsx","utf8");assert.doesNotMatch(nav,/\/api\/auth\/me|checkAuth|authHint|isLikelyAuthedPayload/);assert.match(nav,/Entrer dans l’App/);assert.match(nav,/Enter the App/);assert.ok(nav.includes('const appCtaHref = `${APP_URL}/?lang=${isFR ? "fr" : "en"}`;'));assert.match(nav,/href=\{appCtaHref\}/);});
+test("public navigation does not probe sessions; bilingual app destination is unchanged",()=>{const nav=readFileSync("components/SiteNav.tsx","utf8");assert.doesNotMatch(nav,/\/api\/auth\/me|checkAuth|authHint|isLikelyAuthedPayload/);assert.ok(nav.includes('const appCtaText = isFR ? "Ouvrir l’App" : "Open App";'));assert.ok(nav.includes('const appCtaAria = isFR ? "Entrer dans l’application" : "Enter the application";'));assert.match(nav,/aria-label=\{appCtaAria\}/);assert.match(nav,/\{appCtaText\}/);assert.ok(nav.includes('const appCtaHref = `${APP_URL}/?lang=${isFR ? "fr" : "en"}`;'));assert.match(nav,/href=\{appCtaHref\}/);});
 
 
 test("public More menu links directly to the existing bilingual Reader View",()=>{
