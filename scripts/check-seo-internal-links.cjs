@@ -62,7 +62,7 @@ assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={link.
 assert(read("components/LiteraryDiscoveryLinks.tsx").includes("<Link href={writerHref}"), "Writing invitation must be a crawlable anchor");
 console.log("SEO-002 literary links guard passed: " + pages + " page contexts, " + links + " contextual links.");
 
-// SEO-004: all six concise-profile titles have localized editorial reading guides.
+// SEO-004: all seven concise-profile titles have localized editorial reading guides.
 let guides = 0;
 for (const locale of ["en", "fr"]) {
   const books = catalogue.publicPublishedBooks[locale];
@@ -83,7 +83,7 @@ for (const locale of ["en", "fr"]) {
     guides++;
   }
 }
-assert.equal(guides, 12);
+assert.equal(guides, 14);
 assert(read("components/SeoPublishedBookPages.tsx").includes("book.readingGuide.questions.map"), "Reading guide must be rendered on the public profile");
 for (const file of ["app/books/[slug]/page.tsx", "app/fr/books/[slug]/page.tsx"]) {
   const source = read(file);
@@ -98,7 +98,12 @@ console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page c
  const youngReadersHome = read("components/PublicHomepageV2.tsx");
  for (const locale of ["en", "fr"]) {
    const ugo = catalogue.publicPublishedBooks[locale].filter(book => book.id.startsWith("ugo-"));
-   assert.equal(ugo.length, 4, "Four Ugo storybook families required");
+   assert.equal(ugo.length, 5, "Five Ugo storybook families required");
+   const birthdays = ugo.find(book => book.id.startsWith("ugo-birthdays-"));
+   assert.equal(birthdays?.bookLanguage, locale, "Two Birthdays editions must match their catalogue language");
+   assert.equal(birthdays.amazonSearchUrl, locale === "fr" ? "https://www.amazon.com/dp/B0HYGYWZQF" : "https://www.amazon.com/dp/B0HYHDZT83");
+   assert.equal(birthdays.title, locale === "fr" ? "Ugo et ses amis : Deux anniversaires" : "Ugo and Her Friends: Two Birthdays");
+   assert.equal(birthdays.cover, "/images/covers/featured-flat/ugo-two-birthdays-" + locale + ".webp");
    const adja = ugo.find(book => book.id.startsWith("ugo-adja-"));
    assert.equal(adja?.bookLanguage, locale, "Adja editions must match their catalogue language");
    assert.equal(adja.amazonSearchUrl, locale === "fr" ? "https://www.amazon.com/dp/B0HX4BVB5P" : "https://www.amazon.com/dp/B0HX2YZN81");
@@ -112,6 +117,9 @@ console.log("SEO-004 reading guide guard passed: " + guides + " bilingual page c
  assert(youngReadersSource.includes('/young-readers/ugo-pet-dog-fr/cover.webp'));
  assert(youngReadersSource.includes('ugoWorkbookHref(fr ? "en" : "fr")'));
  assert(youngReadersSource.includes('/young-readers/ugo-pet-dog-en/page-01.webp'));
+ assert(youngReadersSource.includes('const isBirthdays = book.id.startsWith("ugo-birthdays-")'));
+ assert(youngReadersSource.includes('Not yet available') && youngReadersSource.includes('Non encore disponible'));
+ assert(!youngReadersSource.includes('youngReaders=ugo-birthdays'), "Do not link unreleased workbooks");
  assert(youngReadersSource.includes('Coming Soon') && youngReadersSource.includes('Bientôt disponible'));
  assert(youngReadersSource.includes('href={book.alternateHref}') && youngReadersSource.includes('styles.editionLink'));
  const collectionIndex = youngReadersHome.indexOf('id="young-readers"');
